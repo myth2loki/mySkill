@@ -1,0 +1,3 @@
+interface:
+  display_name: "Token 成本治理"
+  short_description: "用批处理、临时 worker、图片和 OCR 隔离及轮换控制 token 消耗"

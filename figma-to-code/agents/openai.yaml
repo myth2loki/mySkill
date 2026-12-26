@@ -1,0 +1,4 @@
+interface:
+  display_name: "Figma to Code"
+  short_description: "审计 Figma 完整性并完成代码实现、缺失核对与视觉验收"
+  default_prompt: "使用 $figma-to-code 先审计这个 Figma 节点，再按目标工程规范完成实现和视觉验收。"

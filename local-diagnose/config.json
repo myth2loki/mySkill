@@ -1,0 +1,12 @@
+{
+  "timezone": "Asia/Shanghai",
+  "recent_days": 7,
+  "local": {
+    "claude_glob": [
+      "~/.claude/projects/**/*.jsonl"
+    ],
+    "codex_glob": [
+      "~/.codex/sessions/**/*.jsonl"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Plume-PSD转前端页面",
+  "installedAt": 1794968902762,
+  "source": "marketplace",
+  "version": "1.2.4",
+  "skillId": "skill_2118607958558892032",
+  "pay_mode": 0,
+  "description_zh": "把 PSD 设计稿转成可运行的前端页面：校验并拉伸到目标分辨率，导出效果图与多态切图（默认/按压/选中，优先用 PSD 状态层），经两道人工门禁确认后生成 Android、iOS、鸿蒙三端页面。拉伸前先确认工程路径并识别工程类型，再弹窗选前端、分辨率、dpi 或 iOS 倍率，并记住上次选择作为推荐；切图先进缓存区，确认后才按工程现有结构落地。当用户要按 PSD 出效果图、切图，或要生成 Android/iOS/鸿蒙页面时使用。触发词：PSD 转页面、PSD 切图、效果图、按设计稿还原、PSD 转 Android、PSD 转 iOS、PSD 转鸿蒙、设计稿落地。",
+  "description_en": "Turn a PSD design into runnable frontend pages: validate and stretch the artboard to the target resolution, export mockups and multi-state slices (default / pressed / selected, preferring real PSD state layers), then generate Android, iOS or HarmonyOS pages after two explicit human gates. Confirm the project path and detect the project type before stretching, then choose the target platform, resolution, dpi or iOS scale factor through a dialog and remember the last choice as the default; slices stay in a cache directory until confirmed, then land following the project's existing structure. Use when the user wants mockups or slices from a PSD, or needs Android / iOS / HarmonyOS pages built from a design. Triggers: PSD to page, PSD slicing, design mockup, restore from design, PSD to Android, PSD to iOS, PSD to HarmonyOS.",
+  "iconSource": "https://openplatform-cdn.codebuddy.cn/public/common/capability_cover/66b5d858-11ae-46b1-9469-ca873694d9c5/4cdb2b92-c232-4020-bef6-a8b4fb62758b.png",
+  "iconLocalPath": "/Users/qitmac001356/.workbuddy/skills/plume-skill-app-design/_icon.png",
+  "iconDownloadedFrom": "https://openplatform-cdn.codebuddy.cn/public/common/capability_cover/66b5d858-11ae-46b1-9469-ca873694d9c5/4cdb2b92-c232-4020-bef6-a8b4fb62758b.png"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "长任务接力",
+  "installedAt": 1794985646465,
+  "source": "marketplace",
+  "version": "1.0.0",
+  "skillId": "skill_2102966755030433792",
+  "pay_mode": 0,
+  "description_zh": "一个 session 聊太长会变蠢？遇到大活一个session干不完怎么办？长任务接力让你把长任务切成一段段干净的对话来做：每次收工留下清楚的交接单（做了啥、定了啥、下一步干啥），下次开工照着接上就能干，不用从头讲、不丢上下文、不重来。用它就把它切成几段，每段都清爽。",
+  "description_en": "Long tasks go dumb inside one session (context rot) and lose memory across sessions. This skill provides\na \"closeout / continue\" session-continuity mechanism: closeout compresses progress into a handoff doc\n(5-section briefing + handoff file + daily log + memory update); continue relays state to the next session.\nThe logic layer is architecture-agnostic; the medium layer uses WorkBuddy as an example and is editable.\nTrigger words (closeout / continue) are customizable.",
+  "iconSource": "https://openplatform-cdn.codebuddy.cn/public/common/capability_cover/0ccceb84-b3fa-490f-84ad-ee6d25c9b3c8/ca7d10d5-be71-4f5d-b6a9-53f077c2e47f.png",
+  "iconLocalPath": "/Users/qitmac001356/.workbuddy/skills/session-continuity/_icon.png",
+  "iconDownloadedFrom": "https://openplatform-cdn.codebuddy.cn/public/common/capability_cover/0ccceb84-b3fa-490f-84ad-ee6d25c9b3c8/ca7d10d5-be71-4f5d-b6a9-53f077c2e47f.png"
+}

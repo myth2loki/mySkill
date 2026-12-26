@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>%%PROJECT%% · 项目复盘画布</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  :root{
+    --fs:18px;
+    --line:#c2cdd8;
+    --ink:#1c2733;
+    --ink2:#33434f;
+    --g1:#8cb04a; --g2:#c5d9a0; --g3:#f0f4e8;
+    --b1:#3f74b5; --b2:#b7cbe3; --b3:#ecf2f9;
+    --o1:#dd6a1d; --o2:#f7bd8b; --o3:#fdf1e6;
+    --y1:#8a8150; --y2:#c6bf98; --y3:#f4f3e8;
+    --k1:#7c7c7c; --k2:#d6d6d6; --k3:#f5f5f5;
+  }
+  html,body{width:1920px;height:1080px;overflow:hidden;}
+  body{
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
+    color:var(--ink);background:#fff;
+    -webkit-font-smoothing:antialiased;
+    display:flex;flex-direction:column;padding:30px 28px 18px;
+  }
+  /* ---------- 标题 ---------- */
+  .hd{display:flex;align-items:flex-end;justify-content:space-between;padding-bottom:10px;}
+  .hd h1{font-size:34px;font-weight:800;letter-spacing:1px;line-height:1.1;}
+  .hd h1 em{font-style:normal;color:#8cb04a;}
+  .hd .sub{font-size:17px;color:#6b7a88;margin-top:8px;font-weight:400;}
+  .hd .meta{text-align:right;font-size:15px;color:#7b8896;line-height:1.7;white-space:nowrap;}
+  .bar{height:5px;display:flex;margin-bottom:12px;}
+  .bar i{flex:1;}
+  .bar i:nth-child(1){background:var(--g1);}
+  .bar i:nth-child(2){background:var(--b1);}
+  .bar i:nth-child(3){background:var(--o1);}
+  .bar i:nth-child(4){background:var(--y1);}
+  .bar i:nth-child(5){background:var(--k1);}
+
+  /* ---------- 画布 ---------- */
+  .board{flex:1;display:flex;flex-direction:column;border:1.5px solid #8e9caa;min-height:0;}
+  .bhead{display:grid;grid-template-columns:38fr 15.5fr 15.5fr 15.5fr 15.5fr;flex:0 0 auto;}
+  .bhead div{color:#fff;font-size:21px;font-weight:800;letter-spacing:1px;padding:11px 10px;text-align:center;}
+  .bhead div span{font-weight:400;font-size:15px;opacity:.85;margin-right:8px;}
+  .h1{background:var(--g1);} .h2{background:var(--b1);} .h3{background:var(--o1);}
+  .h4{background:var(--y1);} .h5{background:var(--k1);}
+  .bhead div + div{border-left:1px solid rgba(255,255,255,.5);}
+
+  .bbody{flex:1;display:grid;min-height:0;
+    grid-template-columns:38fr 15.5fr 15.5fr 15.5fr 15.5fr;
+    grid-template-rows:1fr 1fr;border-top:1.5px solid #8e9caa;}
+  .cnt{overflow:hidden;min-height:0;}
+  .cell{padding:10px 13px 12px;border-left:1px solid var(--line);border-top:1px solid var(--line);
+    min-height:0;display:flex;flex-direction:column;}
+  .bbody > .cell:nth-child(2),.bbody > .cell:nth-child(7){border-left:0;}
+  .c21,.c22{background:var(--b3);} .c31,.c32{background:var(--o3);}
+  .c41,.c42{background:var(--y3);} .c51,.c52{background:var(--k3);}
+
+  .cell h4,.grow h4,.gf h4{font-size:17px;font-weight:800;color:#22374a;padding-bottom:6px;margin-bottom:7px;
+    border-bottom:1px dashed #cfd9e3;display:flex;align-items:center;gap:8px;flex:0 0 auto;}
+  .cell h4 .n,.grow h4 .n,.gf h4 .n{background:#22374a;color:#fff;font-size:13px;padding:1px 6px;border-radius:3px;
+    font-weight:700;letter-spacing:.5px;white-space:nowrap;} 
+  .c31 h4 .n,.c32 h4 .n{background:var(--o1);}
+  .c41 h4 .n,.c42 h4 .n{background:var(--y1);}
+  .c51 h4 .n,.c52 h4 .n{background:var(--k1);}
+  .c21 h4 .n,.c22 h4 .n{background:var(--b1);}
+  .grow h4 .n,.gf h4 .n{background:var(--g1);}
+
+  ul{list-style:none;}
+  li{font-size:var(--fs);line-height:1.5;color:var(--ink2);position:relative;padding-left:15px;margin-bottom:7px;}
+  li:last-child{margin-bottom:0;}
+  li::before{content:"";position:absolute;left:2px;top:.62em;width:5px;height:5px;border-radius:50%;background:#9aa8b5;}
+  li b{color:#12202c;font-weight:700;}
+  li .tag{display:inline-block;font-size:13px;padding:0 5px;border-radius:3px;background:#fde3d0;color:#a5501b;
+    margin-left:4px;vertical-align:2px;font-weight:700;}
+  li .todo{background:#fff3c4;color:#8a5a00;padding:0 3px;border-radius:2px;font-weight:700;}
+
+  /* 第一列（绿色，跨两行） */
+  .green{grid-column:1;grid-row:1 / span 2;background:var(--g3);display:flex;flex-direction:column;
+    border-top:1px solid var(--line);min-height:0;}
+  .grow{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);min-height:0;}
+  .grow > div{padding:10px 13px 12px;min-height:0;display:flex;flex-direction:column;}
+  .grow > div + div{border-left:1px solid var(--line);}
+  .gf{flex:1;padding:10px 13px 12px;display:flex;flex-direction:column;min-height:0;}
+
+  /* 页脚 */
+  .ft{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;
+    font-size:14px;color:#8b97a4;padding-top:9px;}
+  .ft .k{color:#5d6b79;}
+</style>
+</head>
+<body>
+<div class="hd">
+  <div>
+    <h1><em>项目复盘画布</em> · %%PROJECT%%</h1>
+    <div class="sub">%%SUBTITLE%%</div>
+  </div>
+  <div class="meta">%%META%%</div>
+</div>
+<div class="bar"><i></i><i></i><i></i><i></i><i></i></div>
+
+<div class="board">
+  <div class="bhead">
+    <div class="h1"><span>①</span>回顾项目</div>
+    <div class="h2"><span>②</span>评估结果</div>
+    <div class="h3"><span>③</span>探索原因</div>
+    <div class="h4"><span>④</span>总结学习</div>
+    <div class="h5"><span>⑤</span>后续行动</div>
+  </div>
+
+  <div class="bbody">
+    <div class="green">
+      <div class="grow">
+        <div>
+          <h4><span class="n">1.1</span>目的回顾</h4>
+          <div class="cnt" data-cell="1.1"><ul>%%C11%%</ul></div>
+        </div>
+        <div>
+          <h4><span class="n">1.2</span>目标回顾</h4>
+          <div class="cnt" data-cell="1.2"><ul>%%C12%%</ul></div>
+        </div>
+      </div>
+      <div class="grow">
+        <div>
+          <h4><span class="n">1.3</span>优势分析</h4>
+          <div class="cnt" data-cell="1.3"><ul>%%C13%%</ul></div>
+        </div>
+        <div>
+          <h4><span class="n">1.4</span>阻碍分析</h4>
+          <div class="cnt" data-cell="1.4"><ul>%%C14%%</ul></div>
+        </div>
+      </div>
+      <div class="gf">
+        <h4><span class="n">1.5</span>策略回顾</h4>
+        <div class="cnt" data-cell="1.5"><ul>%%C15%%</ul></div>
+      </div>
+    </div>
+
+    <div class="cell c21">
+      <h4><span class="n">2.1</span>达成</h4>
+      <div class="cnt" data-cell="2.1"><ul>%%C21%%</ul></div>
+    </div>
+    <div class="cell c31">
+      <h4><span class="n">3.1</span>挖掘成功关键要素</h4>
+      <div class="cnt" data-cell="3.1"><ul>%%C31%%</ul></div>
+    </div>
+    <div class="cell c41">
+      <h4><span class="n">4.1</span>提取经验</h4>
+      <div class="cnt" data-cell="4.1"><ul>%%C41%%</ul></div>
+    </div>
+    <div class="cell c51">
+      <h4><span class="n">5.1</span>成功经验转化</h4>
+      <div class="cnt" data-cell="5.1"><ul>%%C51%%</ul></div>
+    </div>
+
+    <div class="cell c22">
+      <h4><span class="n">2.2</span>未达成</h4>
+      <div class="cnt" data-cell="2.2"><ul>%%C22%%</ul></div>
+    </div>
+    <div class="cell c32">
+      <h4><span class="n">3.2</span>分析失败原因</h4>
+      <div class="cnt" data-cell="3.2"><ul>%%C32%%</ul></div>
+    </div>
+    <div class="cell c42">
+      <h4><span class="n">4.2</span>总结教训</h4>
+      <div class="cnt" data-cell="4.2"><ul>%%C42%%</ul></div>
+    </div>
+    <div class="cell c52">
+      <h4><span class="n">5.2</span>失败经验转化</h4>
+      <div class="cnt" data-cell="5.2"><ul>%%C52%%</ul></div>
+    </div>
+  </div>
+</div>
+
+<div class="ft">
+  <div>%%FOOTER%%</div>
+  <div class="k">复盘不是总结成绩，是把经验变成下次能直接用的东西</div>
+</div>
+
+<script>
+(function(){
+  // 自动缩字号：从 18px 起，逐级降到 13px，直到所有格不溢出
+  var root=document.documentElement;
+  var cells=[].slice.call(document.querySelectorAll('.cnt'));
+  var fs=18, ov=[];
+  for(;fs>=13;fs--){
+    root.style.setProperty('--fs',fs+'px');
+    ov=cells.filter(function(c){return c.scrollHeight>c.clientHeight+1;})
+             .map(function(c){return c.dataset.cell;});
+    if(!ov.length) break;
+  }
+  root.dataset.fit = ov.length ? 'overflow' : (fs<16 ? 'tight' : 'ok');
+  root.dataset.fs = Math.max(fs, 13);
+  root.dataset.ov = ov.join(',');
+})();
+</script>
+</body>
+</html>

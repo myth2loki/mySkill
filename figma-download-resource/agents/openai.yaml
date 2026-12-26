@@ -1,0 +1,4 @@
+interface:
+  display_name: "Figma Download Resource"
+  short_description: "Export selected Figma nodes as verified 3x PNG resources"
+  default_prompt: "Use $figma-download-resource to export this Figma node as a 3x PNG resource."

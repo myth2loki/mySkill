@@ -1,0 +1,3 @@
+interface:
+  display_name: "QRN Android Host Debug"
+  short_description: "真机优先排查 Android QRN 宿主配置与本地 bundle 来源"

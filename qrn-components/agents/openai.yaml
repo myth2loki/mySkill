@@ -1,0 +1,4 @@
+interface:
+  display_name: "QRN Components"
+  short_description: "优先复用 QRN、QD 与 Qunar 原生能力组件"
+  default_prompt: "Use $qrn-components to choose and integrate the right QRN, Q-DESIGN, external UI, and native API for this task."

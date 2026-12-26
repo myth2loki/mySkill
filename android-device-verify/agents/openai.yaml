@@ -1,0 +1,6 @@
+interface:
+  display_name: "Android Device Verify"
+  short_description: "在 Android 物理真机上验证 siduMap 与周边游改动"
+  default_prompt: "Use $android-device-verify to verify the current Android change on a physical device and return device, package, bundle provenance, interaction, log, and screenshot evidence."
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,924 @@
+{
+  "generatedAt": "2026-11-23T14:15:42.652Z",
+  "sources": {
+    "qrn-components": {
+      "source": "https://ued.qunar.com/qrn/component/index.html",
+      "capturedAt": "2026-11-23T14:14:44.017Z",
+      "pages": 30
+    },
+    "qd-components": {
+      "source": "https://ued.qunar.com/qrn/q-design-components/index.html",
+      "capturedAt": "2026-11-23T14:15:03.059Z",
+      "pages": 34
+    },
+    "apis": {
+      "source": "https://ued.qunar.com/qrn/api/index.html",
+      "capturedAt": "2026-11-23T14:15:30.303Z",
+      "pages": 49
+    },
+    "external-components": {
+      "source": "https://ued.qunar.com/qrn/ui/INTRO.html",
+      "capturedAt": "2026-11-23T14:15:38.469Z",
+      "pages": 14
+    }
+  },
+  "pages": {
+    "qrn-components": {
+      "https://ued.qunar.com/qrn/component/button.html": {
+        "title": "Button 按钮组件 >=v1.0.0",
+        "file": "details/qrn/button.md",
+        "codeBlocks": 4,
+        "tables": 0,
+        "textLength": 1838
+      },
+      "https://ued.qunar.com/qrn/component/checked.html": {
+        "title": "Checked 勾选组件 >=v1.0.0",
+        "file": "details/qrn/checked.md",
+        "codeBlocks": 2,
+        "tables": 0,
+        "textLength": 826
+      },
+      "https://ued.qunar.com/qrn/component/Image.html": {
+        "title": "Image 图片组件 >=v1.0.0",
+        "file": "details/qrn/image.md",
+        "codeBlocks": 1,
+        "tables": 0,
+        "textLength": 347
+      },
+      "https://ued.qunar.com/qrn/component/infiniteListView.html": {
+        "title": "InfiniteListView 无限缓存列表 >=1.1.0",
+        "file": "details/qrn/infinitelistview.md",
+        "codeBlocks": 3,
+        "tables": 2,
+        "textLength": 4391
+      },
+      "https://ued.qunar.com/qrn/component/listView.html": {
+        "title": "ListView 高效数据列表 >=v1.0.0",
+        "file": "details/qrn/listview.md",
+        "codeBlocks": 5,
+        "tables": 6,
+        "textLength": 9332
+      },
+      "https://ued.qunar.com/qrn/component/loadControl.html": {
+        "title": "LoadControl 上拉加载组件 >=v1.0.0",
+        "file": "details/qrn/loadcontrol.md",
+        "codeBlocks": 2,
+        "tables": 0,
+        "textLength": 1295
+      },
+      "https://ued.qunar.com/qrn/component/loading.html": {
+        "title": "Loading 加载组件 >=v1.0.0",
+        "file": "details/qrn/loading.md",
+        "codeBlocks": 3,
+        "tables": 0,
+        "textLength": 920
+      },
+      "https://ued.qunar.com/qrn/component/modal.html": {
+        "title": "Modal 模态弹层组件 >=1.3.0",
+        "file": "details/qrn/modal.md",
+        "codeBlocks": 5,
+        "tables": 0,
+        "textLength": 1754
+      },
+      "https://ued.qunar.com/qrn/component/picker.html": {
+        "title": "Picker 通用选择组件 >=1.4.0",
+        "file": "details/qrn/picker.md",
+        "codeBlocks": 2,
+        "tables": 1,
+        "textLength": 934
+      },
+      "https://ued.qunar.com/qrn/component/progressView.html": {
+        "title": "ProgressView 进度条 >=v1.0.0",
+        "file": "details/qrn/progressview.md",
+        "codeBlocks": 2,
+        "tables": 0,
+        "textLength": 594
+      },
+      "https://ued.qunar.com/qrn/component/qLinearGradient.html": {
+        "title": "QLinearGradient 渐变色组件 >=v3.1.0",
+        "file": "details/qrn/qlineargradient.md",
+        "codeBlocks": 4,
+        "tables": 0,
+        "textLength": 980
+      },
+      "https://ued.qunar.com/qrn/component/qLoading.html": {
+        "title": "QLoading Qunar骆驼加载组件 >=v2.2.0",
+        "file": "details/qrn/qloading.md",
+        "codeBlocks": 2,
+        "tables": 0,
+        "textLength": 714
+      },
+      "https://ued.qunar.com/qrn/component/qLoadingError.html": {
+        "title": "QLoadingError Qunar骆驼加载失败组件 >=v1.0.0",
+        "file": "details/qrn/qloadingerror.md",
+        "codeBlocks": 3,
+        "tables": 1,
+        "textLength": 1753
+      },
+      "https://ued.qunar.com/qrn/component/QMapView/QMapCallout-Api.html": {
+        "title": "<QMapCallout /> Component API",
+        "file": "details/qrn/qmapview-qmapcallout-api.md",
+        "codeBlocks": 2,
+        "tables": 2,
+        "textLength": 389
+      },
+      "https://ued.qunar.com/qrn/component/QMapView/QMapMarker-Api.html": {
+        "title": "<QMapMarker /> Component API",
+        "file": "details/qrn/qmapview-qmapmarker-api.md",
+        "codeBlocks": 3,
+        "tables": 3,
+        "textLength": 1911
+      },
+      "https://ued.qunar.com/qrn/component/QMapView/QMapView-Api.html": {
+        "title": "<QMapView /> Component API",
+        "file": "details/qrn/qmapview-qmapview-api.md",
+        "codeBlocks": 7,
+        "tables": 3,
+        "textLength": 3522
+      },
+      "https://ued.qunar.com/qrn/component/QMapView/QMapView.html": {
+        "title": "QMapView 地图组件概览 >=v3.9.0",
+        "file": "details/qrn/qmapview-qmapview.md",
+        "codeBlocks": 13,
+        "tables": 0,
+        "textLength": 2512
+      },
+      "https://ued.qunar.com/qrn/component/qTextureMapView.html": {
+        "title": "QTextureMapView 地图组件，仅供android端使用",
+        "file": "details/qrn/qtexturemapview.md",
+        "codeBlocks": 2,
+        "tables": 0,
+        "textLength": 836
+      },
+      "https://ued.qunar.com/qrn/component/qVideo.html": {
+        "title": "QVideo 视频播放组件 >=v3.1.0",
+        "file": "details/qrn/qvideo.md",
+        "codeBlocks": 4,
+        "tables": 1,
+        "textLength": 2129
+      },
+      "https://ued.qunar.com/qrn/component/qVideoPlayer.html": {
+        "title": "QVideo 大客户端视频播放组件 >=v3.5.0",
+        "file": "details/qrn/qvideoplayer.md",
+        "codeBlocks": 4,
+        "tables": 1,
+        "textLength": 1293
+      },
+      "https://ued.qunar.com/qrn/component/radio.html": {
+        "title": "Radio 选择组件 >=v1.0.0",
+        "file": "details/qrn/radio.md",
+        "codeBlocks": 2,
+        "tables": 0,
+        "textLength": 834
+      },
+      "https://ued.qunar.com/qrn/component/refreshControl.html": {
+        "title": "RefreshControl 下拉刷新组件 >=v1.0.0",
+        "file": "details/qrn/refreshcontrol.md",
+        "codeBlocks": 3,
+        "tables": 0,
+        "textLength": 1917
+      },
+      "https://ued.qunar.com/qrn/component/scrollView.html": {
+        "title": "ScrollView 滚动组件 >=v1.0.0",
+        "file": "details/qrn/scrollview.md",
+        "codeBlocks": 8,
+        "tables": 10,
+        "textLength": 9558
+      },
+      "https://ued.qunar.com/qrn/component/shareView.html": {
+        "title": "ShareView 分享组件 >=v2.0.0",
+        "file": "details/qrn/shareview.md",
+        "codeBlocks": 3,
+        "tables": 0,
+        "textLength": 1819
+      },
+      "https://ued.qunar.com/qrn/component/slider.html": {
+        "title": "QSlider 滑动选择范围组件 >=v1.0.0",
+        "file": "details/qrn/slider.md",
+        "codeBlocks": 6,
+        "tables": 2,
+        "textLength": 1956
+      },
+      "https://ued.qunar.com/qrn/component/switch.html": {
+        "title": "Switch 通用开关组件 >= 2.0.0",
+        "file": "details/qrn/switch.md",
+        "codeBlocks": 3,
+        "tables": 1,
+        "textLength": 802
+      },
+      "https://ued.qunar.com/qrn/component/tab.html": {
+        "title": "Tab 分段组件 >=v1.0.0",
+        "file": "details/qrn/tab.md",
+        "codeBlocks": 2,
+        "tables": 2,
+        "textLength": 1109
+      },
+      "https://ued.qunar.com/qrn/component/tabBar.html": {
+        "title": "TabBar 标签栏 >=v1.0.0",
+        "file": "details/qrn/tabbar.md",
+        "codeBlocks": 1,
+        "tables": 0,
+        "textLength": 360
+      },
+      "https://ued.qunar.com/qrn/component/tabBarItem.html": {
+        "title": "TabBarItem 单个标签项 >=v1.0.0",
+        "file": "details/qrn/tabbaritem.md",
+        "codeBlocks": 2,
+        "tables": 0,
+        "textLength": 3985
+      },
+      "https://ued.qunar.com/qrn/component/timePicker.html": {
+        "title": "TimePicker 日期/时间选择组件 >=1.3.0",
+        "file": "details/qrn/timepicker.md",
+        "codeBlocks": 4,
+        "tables": 1,
+        "textLength": 1045
+      }
+    },
+    "qd-components": {
+      "https://ued.qunar.com/qrn/q-design-components/animatedTab.html": {
+        "title": "AnimatedTab 选项卡组件",
+        "file": "details/qd/animatedtab.md",
+        "codeBlocks": 5,
+        "tables": 3,
+        "textLength": 1209
+      },
+      "https://ued.qunar.com/qrn/q-design-components/bottombar.html": {
+        "title": "Bottombar 底部栏",
+        "file": "details/qd/bottombar.md",
+        "codeBlocks": 3,
+        "tables": 1,
+        "textLength": 551
+      },
+      "https://ued.qunar.com/qrn/q-design-components/Bubble.html": {
+        "title": "Bubble 气泡标签组件",
+        "file": "details/qd/bubble.md",
+        "codeBlocks": 6,
+        "tables": 1,
+        "textLength": 1201
+      },
+      "https://ued.qunar.com/qrn/q-design-components/button.html": {
+        "title": "button 按钮组件",
+        "file": "details/qd/button.md",
+        "codeBlocks": 5,
+        "tables": 3,
+        "textLength": 1559
+      },
+      "https://ued.qunar.com/qrn/q-design-components/calendar.html": {
+        "title": "calendar 日历",
+        "file": "details/qd/calendar.md",
+        "codeBlocks": 18,
+        "tables": 2,
+        "textLength": 5687
+      },
+      "https://ued.qunar.com/qrn/q-design-components/card.html": {
+        "title": "Card 卡片组件",
+        "file": "details/qd/card.md",
+        "codeBlocks": 5,
+        "tables": 1,
+        "textLength": 715
+      },
+      "https://ued.qunar.com/qrn/q-design-components/checkBox.html": {
+        "title": "checkBox 复选按钮组件",
+        "file": "details/qd/checkbox.md",
+        "codeBlocks": 6,
+        "tables": 1,
+        "textLength": 981
+      },
+      "https://ued.qunar.com/qrn/q-design-components/DatePicker.html": {
+        "title": "DatePicker 日期组件",
+        "file": "details/qd/datepicker.md",
+        "codeBlocks": 2,
+        "tables": 1,
+        "textLength": 600
+      },
+      "https://ued.qunar.com/qrn/q-design-components/dialog.html": {
+        "title": "Dialog 弹窗组件",
+        "file": "details/qd/dialog.md",
+        "codeBlocks": 7,
+        "tables": 12,
+        "textLength": 3551
+      },
+      "https://ued.qunar.com/qrn/q-design-components/emptyStatus.html": {
+        "title": "emptyStatus 页面缺省态组件",
+        "file": "details/qd/emptystatus.md",
+        "codeBlocks": 6,
+        "tables": 1,
+        "textLength": 671
+      },
+      "https://ued.qunar.com/qrn/q-design-components/floatingButton.html": {
+        "title": "floatingButton 浮动组件",
+        "file": "details/qd/floatingbutton.md",
+        "codeBlocks": 8,
+        "tables": 1,
+        "textLength": 2196
+      },
+      "https://ued.qunar.com/qrn/q-design-components/gestureFloat.html": {
+        "title": "gestureFloat 手势浮层组件",
+        "file": "details/qd/gesturefloat.md",
+        "codeBlocks": 5,
+        "tables": 8,
+        "textLength": 5452
+      },
+      "https://ued.qunar.com/qrn/q-design-components/imageGallery.html": {
+        "title": "imageGallery.md 图集大图预览组件",
+        "file": "details/qd/imagegallery.md",
+        "codeBlocks": 2,
+        "tables": 2,
+        "textLength": 400
+      },
+      "https://ued.qunar.com/qrn/q-design-components/label.html": {
+        "title": "label 标签组件",
+        "file": "details/qd/label.md",
+        "codeBlocks": 9,
+        "tables": 1,
+        "textLength": 1480
+      },
+      "https://ued.qunar.com/qrn/q-design-components/loading.html": {
+        "title": "loading loading组件",
+        "file": "details/qd/loading.md",
+        "codeBlocks": 5,
+        "tables": 1,
+        "textLength": 603
+      },
+      "https://ued.qunar.com/qrn/q-design-components/location.html": {
+        "title": "Location 定位组件",
+        "file": "details/qd/location.md",
+        "codeBlocks": 7,
+        "tables": 1,
+        "textLength": 775
+      },
+      "https://ued.qunar.com/qrn/q-design-components/navbar.html": {
+        "title": "Navbar 导航栏组件",
+        "file": "details/qd/navbar.md",
+        "codeBlocks": 6,
+        "tables": 3,
+        "textLength": 2142
+      },
+      "https://ued.qunar.com/qrn/q-design-components/noticeItem.html": {
+        "title": "noticeItem 提示",
+        "file": "details/qd/noticeitem.md",
+        "codeBlocks": 4,
+        "tables": 1,
+        "textLength": 683
+      },
+      "https://ued.qunar.com/qrn/q-design-components/numberInputer.html": {
+        "title": "numberInputer 数字输入框组件",
+        "file": "details/qd/numberinputer.md",
+        "codeBlocks": 3,
+        "tables": 2,
+        "textLength": 1662
+      },
+      "https://ued.qunar.com/qrn/q-design-components/popover.html": {
+        "title": "q-popover 汽泡浮层组件",
+        "file": "details/qd/popover.md",
+        "codeBlocks": 7,
+        "tables": 2,
+        "textLength": 2049
+      },
+      "https://ued.qunar.com/qrn/q-design-components/popupLayer.html": {
+        "title": "popupLayer 普通浮层组件",
+        "file": "details/qd/popuplayer.md",
+        "codeBlocks": 3,
+        "tables": 1,
+        "textLength": 1265
+      },
+      "https://ued.qunar.com/qrn/q-design-components/portal.html": {
+        "title": "portal 类React.createPortal",
+        "file": "details/qd/portal.md",
+        "codeBlocks": 3,
+        "tables": 0,
+        "textLength": 1017
+      },
+      "https://ued.qunar.com/qrn/q-design-components/qlottie.html": {
+        "title": "qlottie Lottie动画组件",
+        "file": "details/qd/qlottie.md",
+        "codeBlocks": 4,
+        "tables": 1,
+        "textLength": 1185
+      },
+      "https://ued.qunar.com/qrn/q-design-components/QToast.html": {
+        "title": "QToast Toast组件",
+        "file": "details/qd/qtoast.md",
+        "codeBlocks": 4,
+        "tables": 2,
+        "textLength": 566
+      },
+      "https://ued.qunar.com/qrn/q-design-components/RadioBox.html": {
+        "title": "RadioBox 单选按钮组件",
+        "file": "details/qd/radiobox.md",
+        "codeBlocks": 4,
+        "tables": 1,
+        "textLength": 619
+      },
+      "https://ued.qunar.com/qrn/q-design-components/resizeImage.html": {
+        "title": "ResizeImage 自适应图片组件",
+        "file": "details/qd/resizeimage.md",
+        "codeBlocks": 2,
+        "tables": 1,
+        "textLength": 486
+      },
+      "https://ued.qunar.com/qrn/q-design-components/review.html": {
+        "title": "review 评分组件",
+        "file": "details/qd/review.md",
+        "codeBlocks": 4,
+        "tables": 3,
+        "textLength": 1218
+      },
+      "https://ued.qunar.com/qrn/q-design-components/Scrollpicker.html": {
+        "title": "Scrollpicker 滚动选择组件",
+        "file": "details/qd/scrollpicker.md",
+        "codeBlocks": 2,
+        "tables": 1,
+        "textLength": 658
+      },
+      "https://ued.qunar.com/qrn/q-design-components/select.html": {
+        "title": "Select 单选组件",
+        "file": "details/qd/select.md",
+        "codeBlocks": 3,
+        "tables": 1,
+        "textLength": 1047
+      },
+      "https://ued.qunar.com/qrn/q-design-components/shadow.html": {
+        "title": "Shadow 阴影组件",
+        "file": "details/qd/shadow.md",
+        "codeBlocks": 4,
+        "tables": 1,
+        "textLength": 414
+      },
+      "https://ued.qunar.com/qrn/q-design-components/tab.html": {
+        "title": "Tab 选项卡组件",
+        "file": "details/qd/tab.md",
+        "codeBlocks": 5,
+        "tables": 3,
+        "textLength": 1372
+      },
+      "https://ued.qunar.com/qrn/q-design-components/tag.html": {
+        "title": "Tag 筛选组件",
+        "file": "details/qd/tag.md",
+        "codeBlocks": 2,
+        "tables": 1,
+        "textLength": 1000
+      },
+      "https://ued.qunar.com/qrn/q-design-components/textInput.html": {
+        "title": "QTextInput 输入框&键盘组件",
+        "file": "details/qd/textinput.md",
+        "codeBlocks": 4,
+        "tables": 1,
+        "textLength": 1003
+      },
+      "https://ued.qunar.com/qrn/q-design-components/tips.html": {
+        "title": "Tips 提示条组件",
+        "file": "details/qd/tips.md",
+        "codeBlocks": 8,
+        "tables": 3,
+        "textLength": 1266
+      }
+    },
+    "apis": {
+      "https://ued.qunar.com/qrn/api/AppInfo.html": {
+        "title": "AppInfo App 信息",
+        "file": "details/apis/appinfo.md",
+        "codeBlocks": 3,
+        "tables": 0,
+        "textLength": 2098
+      },
+      "https://ued.qunar.com/qrn/api/CameraRoll.html": {
+        "title": "CameraRoll 相册库和拍照API",
+        "file": "details/apis/cameraroll.md",
+        "codeBlocks": 4,
+        "tables": 0,
+        "textLength": 3852
+      },
+      "https://ued.qunar.com/qrn/api/CookieManager.html": {
+        "title": "CookieManager 管理cookie相关的API",
+        "file": "details/apis/cookiemanager.md",
+        "codeBlocks": 3,
+        "tables": 0,
+        "textLength": 2045
+      },
+      "https://ued.qunar.com/qrn/api/DeviceInfo.html": {
+        "title": "DeviceInfo 设备和 App 信息",
+        "file": "details/apis/deviceinfo.md",
+        "codeBlocks": 5,
+        "tables": 0,
+        "textLength": 9355
+      },
+      "https://ued.qunar.com/qrn/api/EventEmitter.html": {
+        "title": "EventEmitter",
+        "file": "details/apis/eventemitter.md",
+        "codeBlocks": 1,
+        "tables": 0,
+        "textLength": 1004
+      },
+      "https://ued.qunar.com/qrn/api/FileUploader.html": {
+        "title": "FileUploader 文件上传功能",
+        "file": "details/apis/fileuploader.md",
+        "codeBlocks": 2,
+        "tables": 1,
+        "textLength": 1914
+      },
+      "https://ued.qunar.com/qrn/api/ImageUploader.html": {
+        "title": "ImageUploader 图片上传API",
+        "file": "details/apis/imageuploader.md",
+        "codeBlocks": 1,
+        "tables": 1,
+        "textLength": 967
+      },
+      "https://ued.qunar.com/qrn/api/MapUtils.html": {
+        "title": "MapUtils 地图坐标转换和路径规划的API",
+        "file": "details/apis/maputils.md",
+        "codeBlocks": 1,
+        "tables": 0,
+        "textLength": 1216
+      },
+      "https://ued.qunar.com/qrn/api/MeasureText.html": {
+        "title": "MesureText 文本高度测量工具",
+        "file": "details/apis/measuretext.md",
+        "codeBlocks": 3,
+        "tables": 0,
+        "textLength": 1457
+      },
+      "https://ued.qunar.com/qrn/api/Pay.html": {
+        "title": "拉起支付中台",
+        "file": "details/apis/pay.md",
+        "codeBlocks": 2,
+        "tables": 0,
+        "textLength": 326
+      },
+      "https://ued.qunar.com/qrn/api/QABTest.html": {
+        "title": "QABTest 获取 ABTest 所需信息",
+        "file": "details/apis/qabtest.md",
+        "codeBlocks": 3,
+        "tables": 0,
+        "textLength": 754
+      },
+      "https://ued.qunar.com/qrn/api/QAPMHelper.html": {
+        "title": "QAPMHelper API",
+        "file": "details/apis/qapmhelper.md",
+        "codeBlocks": 2,
+        "tables": 0,
+        "textLength": 489
+      },
+      "https://ued.qunar.com/qrn/api/QApolloCouponManager.html": {
+        "title": "QApolloCouponManager 阿波罗弹窗",
+        "file": "details/apis/qapollocouponmanager.md",
+        "codeBlocks": 3,
+        "tables": 0,
+        "textLength": 700
+      },
+      "https://ued.qunar.com/qrn/api/QApp.html": {
+        "title": "QApp使用文档",
+        "file": "details/apis/qapp.md",
+        "codeBlocks": 2,
+        "tables": 0,
+        "textLength": 559
+      },
+      "https://ued.qunar.com/qrn/api/QAppState.html": {
+        "title": "QAppState 应用前后台检测（Android only）",
+        "file": "details/apis/qappstate.md",
+        "codeBlocks": 2,
+        "tables": 0,
+        "textLength": 1262
+      },
+      "https://ued.qunar.com/qrn/api/QAppStoreReview.html": {
+        "title": "QAppStoreReview 唤起iOS好评组件",
+        "file": "details/apis/qappstorereview.md",
+        "codeBlocks": 2,
+        "tables": 0,
+        "textLength": 579
+      },
+      "https://ued.qunar.com/qrn/api/QAV.html": {
+        "title": "QAV 客户端手动埋点",
+        "file": "details/apis/qav.md",
+        "codeBlocks": 1,
+        "tables": 0,
+        "textLength": 1313
+      },
+      "https://ued.qunar.com/qrn/api/Qbarcode.html": {
+        "title": "QBarcode 条形码展示",
+        "file": "details/apis/qbarcode.md",
+        "codeBlocks": 1,
+        "tables": 3,
+        "textLength": 852
+      },
+      "https://ued.qunar.com/qrn/api/QBC.html": {
+        "title": "QBC（行为中心）使用文档",
+        "file": "details/apis/qbc.md",
+        "codeBlocks": 18,
+        "tables": 0,
+        "textLength": 10348
+      },
+      "https://ued.qunar.com/qrn/api/QChooseContact.html": {
+        "title": "选择联系人 API",
+        "file": "details/apis/qchoosecontact.md",
+        "codeBlocks": 13,
+        "tables": 0,
+        "textLength": 1645
+      },
+      "https://ued.qunar.com/qrn/api/QChooseImage.html": {
+        "title": "QChooseImage 调用相册可视化选取图片",
+        "file": "details/apis/qchooseimage.md",
+        "codeBlocks": 2,
+        "tables": 2,
+        "textLength": 1885
+      },
+      "https://ued.qunar.com/qrn/api/QCommonConfig.html": {
+        "title": "设置个性化推荐开关",
+        "file": "details/apis/qcommonconfig.md",
+        "codeBlocks": 5,
+        "tables": 0,
+        "textLength": 810
+      },
+      "https://ued.qunar.com/qrn/api/QCVParam.html": {
+        "title": "QCVParam 获取 CV 参数",
+        "file": "details/apis/qcvparam.md",
+        "codeBlocks": 2,
+        "tables": 0,
+        "textLength": 442
+      },
+      "https://ued.qunar.com/qrn/api/QExceptionsManager.html": {
+        "title": "QExceptionsManager QRN-APM 错误上报",
+        "file": "details/apis/qexceptionsmanager.md",
+        "codeBlocks": 2,
+        "tables": 0,
+        "textLength": 517
+      },
+      "https://ued.qunar.com/qrn/api/QExpose.html": {
+        "title": "QExpose 接管曝光任务",
+        "file": "details/apis/qexpose.md",
+        "codeBlocks": 2,
+        "tables": 0,
+        "textLength": 980
+      },
+      "https://ued.qunar.com/qrn/api/QHotDogNetWork.html": {
+        "title": "QHotDogNetWork 大客户端网络请求API",
+        "file": "details/apis/qhotdognetwork.md",
+        "codeBlocks": 1,
+        "tables": 0,
+        "textLength": 1421
+      },
+      "https://ued.qunar.com/qrn/api/QLoadingManager.html": {
+        "title": "QLoadingManager 客户端统一样式Loading",
+        "file": "details/apis/qloadingmanager.md",
+        "codeBlocks": 1,
+        "tables": 0,
+        "textLength": 579
+      },
+      "https://ued.qunar.com/qrn/api/QLoadManager.html": {
+        "title": "QLoadManager QRN添加预加载实例功能",
+        "file": "details/apis/qloadmanager.md",
+        "codeBlocks": 2,
+        "tables": 0,
+        "textLength": 561
+      },
+      "https://ued.qunar.com/qrn/api/QLocation.html": {
+        "title": "QLocation 定位信息",
+        "file": "details/apis/qlocation.md",
+        "codeBlocks": 7,
+        "tables": 0,
+        "textLength": 5129
+      },
+      "https://ued.qunar.com/qrn/api/QLoginManager.html": {
+        "title": "QLoginManager 用户登录状态、跳转登录",
+        "file": "details/apis/qloginmanager.md",
+        "codeBlocks": 3,
+        "tables": 0,
+        "textLength": 2131
+      },
+      "https://ued.qunar.com/qrn/api/QMiniProgram.html": {
+        "title": "QMiniProgram 定位信息",
+        "file": "details/apis/qminiprogram.md",
+        "codeBlocks": 3,
+        "tables": 0,
+        "textLength": 796
+      },
+      "https://ued.qunar.com/qrn/api/QPermission.html": {
+        "title": "检测权限 API",
+        "file": "details/apis/qpermission.md",
+        "codeBlocks": 8,
+        "tables": 0,
+        "textLength": 3675
+      },
+      "https://ued.qunar.com/qrn/api/QPInfoManager.html": {
+        "title": "QPInfoManager 获取qp包信息",
+        "file": "details/apis/qpinfomanager.md",
+        "codeBlocks": 2,
+        "tables": 1,
+        "textLength": 3520
+      },
+      "https://ued.qunar.com/qrn/api/QPushAlertManager.html": {
+        "title": "引导 push 弹窗",
+        "file": "details/apis/qpushalertmanager.md",
+        "codeBlocks": 2,
+        "tables": 0,
+        "textLength": 472
+      },
+      "https://ued.qunar.com/qrn/api/QRCTNativeNavigator.html": {
+        "title": "NativeNavigator 页面堆栈信息",
+        "file": "details/apis/qrctnativenavigator.md",
+        "codeBlocks": 2,
+        "tables": 0,
+        "textLength": 1253
+      },
+      "https://ued.qunar.com/qrn/api/QRiskControlInfo.html": {
+        "title": "QRiskControlInfo 获取风控信息功能",
+        "file": "details/apis/qriskcontrolinfo.md",
+        "codeBlocks": 2,
+        "tables": 0,
+        "textLength": 728
+      },
+      "https://ued.qunar.com/qrn/api/QSchemeForResult.html": {
+        "title": "调用 scheme 获取回执",
+        "file": "details/apis/qschemeforresult.md",
+        "codeBlocks": 2,
+        "tables": 0,
+        "textLength": 298
+      },
+      "https://ued.qunar.com/qrn/api/QScreenshotShare.html": {
+        "title": "QScreenshotShare 截屏分享以及反馈功能",
+        "file": "details/apis/qscreenshotshare.md",
+        "codeBlocks": 2,
+        "tables": 0,
+        "textLength": 5019
+      },
+      "https://ued.qunar.com/qrn/api/QSendNotification.html": {
+        "title": "QSendNotification 发送和监听 三方(native, hy, rn) 互通的通知",
+        "file": "details/apis/qsendnotification.md",
+        "codeBlocks": 2,
+        "tables": 0,
+        "textLength": 1848
+      },
+      "https://ued.qunar.com/qrn/api/QShare.html": {
+        "title": "QShare 大客户端分享API",
+        "file": "details/apis/qshare.md",
+        "codeBlocks": 4,
+        "tables": 2,
+        "textLength": 5467
+      },
+      "https://ued.qunar.com/qrn/api/QSiteLetter.html": {
+        "title": "QSiteLetterManager 站内信",
+        "file": "details/apis/qsiteletter.md",
+        "codeBlocks": 5,
+        "tables": 0,
+        "textLength": 1701
+      },
+      "https://ued.qunar.com/qrn/api/QUELog.html": {
+        "title": "QUELog 客户端埋点",
+        "file": "details/apis/quelog.md",
+        "codeBlocks": 1,
+        "tables": 0,
+        "textLength": 379
+      },
+      "https://ued.qunar.com/qrn/api/QUrs.html": {
+        "title": "QUrs RN 嵌入式问卷 API",
+        "file": "details/apis/qurs.md",
+        "codeBlocks": 26,
+        "tables": 0,
+        "textLength": 10857
+      },
+      "https://ued.qunar.com/qrn/api/QUti.html": {
+        "title": "QUti API",
+        "file": "details/apis/quti.md",
+        "codeBlocks": 2,
+        "tables": 0,
+        "textLength": 380
+      },
+      "https://ued.qunar.com/qrn/api/QVibration.html": {
+        "title": "QVibration 触发设备振动",
+        "file": "details/apis/qvibration.md",
+        "codeBlocks": 1,
+        "tables": 0,
+        "textLength": 763
+      },
+      "https://ued.qunar.com/qrn/api/Share.html": {
+        "title": "Share 分享API",
+        "file": "details/apis/share.md",
+        "codeBlocks": 11,
+        "tables": 0,
+        "textLength": 8391
+      },
+      "https://ued.qunar.com/qrn/api/StatusBar.html": {
+        "title": "StatusBar 设置状态栏",
+        "file": "details/apis/statusbar.md",
+        "codeBlocks": 2,
+        "tables": 1,
+        "textLength": 2284
+      },
+      "https://ued.qunar.com/qrn/api/Toast.html": {
+        "title": "Toast 自动消失的信息提示框",
+        "file": "details/apis/toast.md",
+        "codeBlocks": 0,
+        "tables": 0,
+        "textLength": 467
+      },
+      "https://ued.qunar.com/qrn/api/VideoCompresser.html": {
+        "title": "VideoCompresser 视频压缩功能",
+        "file": "details/apis/videocompresser.md",
+        "codeBlocks": 2,
+        "tables": 0,
+        "textLength": 978
+      }
+    },
+    "external-components": {
+      "https://ued.qunar.com/qrn/ui/Accordion.html": {
+        "title": "Accordion",
+        "file": "details/external/accordion.md",
+        "codeBlocks": 1,
+        "tables": 1,
+        "textLength": 1370
+      },
+      "https://ued.qunar.com/qrn/ui/Calendar.html": {
+        "title": "Calendar",
+        "file": "details/external/calendar.md",
+        "codeBlocks": 1,
+        "tables": 1,
+        "textLength": 2539
+      },
+      "https://ued.qunar.com/qrn/ui/Carousel.html": {
+        "title": "Carousel",
+        "file": "details/external/carousel.md",
+        "codeBlocks": 1,
+        "tables": 1,
+        "textLength": 3567
+      },
+      "https://ued.qunar.com/qrn/ui/Dialog.html": {
+        "title": "Dialog",
+        "file": "details/external/dialog.md",
+        "codeBlocks": 1,
+        "tables": 1,
+        "textLength": 8787
+      },
+      "https://ued.qunar.com/qrn/ui/Dropdown.html": {
+        "title": "Dropdown",
+        "file": "details/external/dropdown.md",
+        "codeBlocks": 1,
+        "tables": 1,
+        "textLength": 2662
+      },
+      "https://ued.qunar.com/qrn/ui/Numbers.html": {
+        "title": "Numbers",
+        "file": "details/external/numbers.md",
+        "codeBlocks": 1,
+        "tables": 1,
+        "textLength": 1401
+      },
+      "https://ued.qunar.com/qrn/ui/Popover.html": {
+        "title": "Popover",
+        "file": "details/external/popover.md",
+        "codeBlocks": 1,
+        "tables": 1,
+        "textLength": 7009
+      },
+      "https://ued.qunar.com/qrn/ui/RangeSlider.html": {
+        "title": "RangeSlider",
+        "file": "details/external/rangeslider.md",
+        "codeBlocks": 1,
+        "tables": 1,
+        "textLength": 2449
+      },
+      "https://ued.qunar.com/qrn/ui/Rating.html": {
+        "title": "Rating",
+        "file": "details/external/rating.md",
+        "codeBlocks": 1,
+        "tables": 1,
+        "textLength": 1903
+      },
+      "https://ued.qunar.com/qrn/ui/ScrollableTabView.html": {
+        "title": "ScrollableTabView",
+        "file": "details/external/scrollabletabview.md",
+        "codeBlocks": 1,
+        "tables": 1,
+        "textLength": 2133
+      },
+      "https://ued.qunar.com/qrn/ui/SliderMenu.html": {
+        "title": "SliderMenu",
+        "file": "details/external/slidermenu.md",
+        "codeBlocks": 1,
+        "tables": 1,
+        "textLength": 1802
+      },
+      "https://ued.qunar.com/qrn/ui/Suggest.html": {
+        "title": "Suggest",
+        "file": "details/external/suggest.md",
+        "codeBlocks": 1,
+        "tables": 1,
+        "textLength": 2133
+      },
+      "https://ued.qunar.com/qrn/ui/SwipeListView.html": {
+        "title": "SwipeListView",
+        "file": "details/external/swipelistview.md",
+        "codeBlocks": 1,
+        "tables": 1,
+        "textLength": 5493
+      },
+      "https://ued.qunar.com/qrn/ui/Tooltip.html": {
+        "title": "Tooltip",
+        "file": "details/external/tooltip.md",
+        "codeBlocks": 1,
+        "tables": 1,
+        "textLength": 1928
+      }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+interface:
+  display_name: "iOS Device Verify"
+  short_description: "Verify iOS behavior on a physical iPhone with mandatory WDA-backed evidence."
+  default_prompt: "Use $ios-device-verify to verify the current iOS change on a physical iPhone through the pinned WDA runner. Use only the installed 去哪儿旅行 app unless the user explicitly names another app; if it is missing, stop without installing or substituting another host. For multi-step work, prepare an isolated ios_session.py session, keep mandatory WDA preflight and runtime provenance checks, classify infrastructure failures separately from product failures, and always clean up the session."
+policy:
+  allow_implicit_invocation: true

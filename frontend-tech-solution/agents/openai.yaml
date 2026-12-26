@@ -1,0 +1,5 @@
+interface:
+  display_name: "前端技术方案"
+  short_description: "正式概要派生评审稿，评审意见回写概要并循环，冻结后再生成详细方案"
+  default_prompt: "使用 $frontend-tech-solution 按“正式概要 -> 评审稿 -> 回写正式概要并循环 -> 冻结 -> 详细方案”推进；评审稿不能替代正式概要，新旧信息冲突时必须先盘清所有影响点并调用 grill-me。"
+

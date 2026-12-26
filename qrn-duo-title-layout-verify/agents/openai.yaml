@@ -1,0 +1,4 @@
+interface:
+  display_name: "QRN Duo Title Layout Verify"
+  short_description: "Verify foldable title spacing on a physical device first"
+  default_prompt: "Use $qrn-duo-title-layout-verify to measure real-page title spacing on a physical target device first and report route-level evidence."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Qunar CDN Upload"
+  short_description: "上传本地图片到去哪儿内部 CDN 并返回图片地址"
+  default_prompt: "使用 $qunar-cdn-upload 把这张图片上传到 Qunar CDN 并返回图片地址。"
