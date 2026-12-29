@@ -1,6 +1,6 @@
 ---
 name: android-device-verify
-description: 在 Android 物理真机上闭环验证 siduMap/周边游（RN + Android/iOS 原生）改动的完整流程，默认且仅允许绑定 com.Qunar；只有用户在当前任务明确指定其他包名时才例外。包含 QRN bundle 来源证明、mock 页面验证、百度 mapStyleApplied、v3 契约检查、事件根字段兼容、fit/zoom 夹紧诊断与临时验证代码清理。用户提出“安卓真机”、“安卓真机验收”或“安卓真机测试”时必须唤起本 skill；其他触发词包括“在安卓上测试改动”、siduMap 真机验证、周边游 aroundCity 验证、gl_home_rn 装包验证、com.Qunar、确保用mock数据、mapStyleApplied、bundleFrom=online。
+description: 在 Android 物理真机上闭环验证 siduMap/周边游（RN + Android/iOS 原生）改动的完整流程，默认且仅允许绑定 com.Qunar；只有用户在当前任务明确指定其他包名时才例外。包含 QRN bundle 来源证明、mock 页面验证、双端 mock 现场租约、百度 mapStyleApplied、v3 契约检查、事件根字段兼容与 fit/zoom 夹紧诊断。用户提出“安卓真机”、“安卓真机验收”或“安卓真机测试”时必须唤起本 skill；其他触发词包括“在安卓上测试改动”、siduMap 真机验证、周边游 aroundCity 验证、gl_home_rn 装包验证、com.Qunar、确保用mock数据、mapStyleApplied、bundleFrom=online。
 ---
 
 # Android 真机验证闭环
@@ -47,8 +47,8 @@ description: 在 Android 物理真机上闭环验证 siduMap/周边游（RN + An
 - 只有文件发现协议不可用时才回退到 `spawn_agent + fork_turns: "all"`，回退任务书仍须自包含。不得把 `"all"` 作为默认方案，也不得把 `fork_turns: "none"` 用于没有固定文件发现规则的任务。
 - 主 agent 在进度说明里必须显式声明「本次使用 android-device-verify skill」，否则用户无法判断 skill 是否生效。
 - 派单前主 agent 必须自己用大小写不敏感的包名查询复核宿主（见 Inputs），不能把未复核的包名结论写进任务书；worker 回报后主 agent 还要用 `mResumedActivity` 复核实际前台包。
-- 任务文件必须自包含（设备序列号、包名、入口、用例、断言、证据目录和验收口径），并逐字写入本 skill 的硬门禁：只允许 `com.Qunar`、固定启动模板、只复用用户指定端口、禁止新开/重启 QRN 或 Metro server、禁止切换宿主、临时验证代码清理要求。
-- worker 负责构建或安装、QRN bundle 来源证明、deeplink、真实交互、logcat、截图、契约检查和临时验证代码清理。
+- 任务文件必须自包含（设备序列号、包名、入口、用例、断言、证据目录和验收口径），并逐字写入本 skill 的硬门禁：只允许 `com.Qunar`、固定启动模板、只复用用户指定端口、禁止新开/重启 QRN 或 Metro server、禁止切换宿主，以及主 agent 持有的 mock 租约 ID。worker 只能校验现场一致，不得自行恢复。
+- worker 负责构建或安装、QRN bundle 来源证明、deeplink、真实交互、logcat、截图和契约检查；它不拥有 mock 清理权。
 - worker 是本次设备执行的最终层：不重新加载本 skill、不调用 subagent、不创建新 thread 或 visual reviewer。需要视觉判断时只保存原始截图和路径并交回主 agent，由主 agent 在需要时使用 visual reviewer。
 - worker 必须把设备序列号、精确包名、前台 Activity、`qploaduse.ext.qpUrl`、bundle hash、代码 marker、实际命令、退出码、截图路径、断言结果和未验证项写入正式验证报告；结果 JSON 写入固定结果文件，其 `artifacts` 必须指向报告和截图。worker 不是唯一操作者，不得回退或覆盖他人改动。
 - 同一 Android 设备、App 进程、Metro 实例和 logcat 取证窗口只能有一个 worker 写入状态，禁止并发操作同一设备。不同设备只有在包、端口、输出目录和证据完全隔离时才可以并行。
@@ -99,7 +99,22 @@ description: 在 Android 物理真机上闭环验证 siduMap/周边游（RN + An
 
 - 复用本机既有产物：`~/Documents/dev/aiProjects/siduMap/android-verify/` 历史截图可作 before/after 对照。
 - 一次装包后所有验证点做完再收尾，避免重复 assemble。
-- 临时验证日志（如 [SiduMapVerify] console.log）用完必须还原。
+- 临时 mock 按“功能任务租约”管理：同一功能任务的 Android / iOS、多轮迭代和多个 worker 只登记、备份和恢复一次；worker 不得在单端结束、单轮快速验证结束或自己退出时清理。
+- 迭代期保持 mock 常驻。每台设备或每轮迭代开始前执行一次 `mock-session status/verify`，核对文件 SHA、原始备份和必要 marker；一致就继续，不重新写入、备份或恢复。
+- 当前任务范围内的 Android / iOS 都完成或用户明确终止后，由主 agent 释放一次并执行 `check-clean`；恢复动作只执行一次，生产态 clean smoke 按端各做一次。
+
+## 验收范围与取证预算
+
+- 验收只覆盖本次改动真正改变的状态和必须保持不变的行为。核心用例只验证目标操作前后的状态和对应事件/日志增量，不要把相邻页面、后续流程或整条业务链路扩成完整回归矩阵。
+- 分“迭代快速验证”和“最终验收”两层。迭代期只采核心状态截图/UI 数据、必要的 bundle marker 和交互结果，修一次验一次；完整无障碍、几何报告、崩溃对照和正式报告放到最后一个迭代后的最终验收，不每轮重跑。
+- 同一 URL 且同一 SHA 的 runtime bundle 只下载、计算和保存一次，后续用 SHA 与已有证据路径引用；只有 SHA 变化才新增 bundle 证据。
+- 包名、前台 Activity、Metro PID/cwd/port/status、设备 `qploaduse` origin 等稳定事实，在同一次运行且设备、App、bundle、服务或输入状态没有变化时只确认一次并复用；不要每个交互步骤重复执行整套预检。
+- 按“最少决定性证据”取证：每个关键状态保留必要的一份截图和一次 UI dump；`logcat` 用时间戳、行号或 `-T`/计数偏移提取点击前后的增量，不反复读取并解析全量日志。只采集本次断言需要的 tag，不要为了等状态持续 dump 整棵 UI 树或连续截图。
+- 每个等待/轮询阶段在任务中预设上限，例如最多 2-3 次或 60-90 秒。超过预算仍没有决定性进展，就停止并报告未验证，不靠无限等待掩盖测试入口或断言设计问题。
+- 结果分类必须区分 `FAIL_PRODUCT`、`FAIL_ENV` 和 `INVALID_ASSERTION`。锚点选错、采样混入无关像素、动态文本未归一化或证据链不足属于 `INVALID_ASSERTION`，修断言后重验，不得记成产品失败。
+- worker 任务只写本次目标行为、核心断言、必要证据、mock 租约校验要求和停止条件，不堆无关 UI 矩阵或非必要产物；同时仍须保留 `com.Qunar` 硬绑定、只复用既有 Metro、bundle 来源证明这些硬门禁。
+- 用户要求“停止验证”时立即 `interrupt_agent`，停止本次 worker 启动的 logcat、screen、uiautomator dump 循环和其他后台取证进程；不得杀掉此前已有的 Metro 或用户进程。保留已经产生的证据，不再追加截图或日志，并在结论中把未执行的核心断言明确标为“未验证”。
+- 停止时只拿到部分截图或中间状态，不等于验收通过。最终必须区分“已通过/失败/未验证”，并说明停止发生在哪个交互步骤。
 
 ## Pitfalls and fixes
 
@@ -113,10 +128,10 @@ description: 在 Android 物理真机上闭环验证 siduMap/周边游（RN + An
 - 把 `skipFit=true` 的“应该保持初始 zoom”说成真机已证 -> 本次只做了源码路径确认；必须冷启动看到 `zoom=9` 且没有 `cameraChange reason=fit` 才能这样说。
 - 想“默认 zoom=5 但保留 fit 中心”时只改 `zoomLevel` 或用 `centerTo(..., 5)` -> 自动 fit 会覆盖，且 `fitZoomRange.minScale=1` 会把 5 夹回约 5.687；当前 API 需要给 `fitToMarkers` 增加 `zoom` 参数并单独放行范围，且必须同步 iOS。
 - Android 定位错误事件可能把字段放在 SyntheticEvent 根上（`event.code`）→ wrapper 用 `readNativeEventPayload` 按 `event.nativeEvent ?? event.nativeEvent_ ?? event` 统一读取。
-- 临时验证页/入口旁路/`suppressMapReadyForVerification` 容易混进最终包 → 重编后 grep `SiduMapVerify|siduV3Test|skipDistApi|sidumap_verify_map_error|suppressMapReadyForVerification` 并做 clean smoke OCR。
+- 临时验证页/入口旁路/`suppressMapReadyForVerification` 容易混进最终包 → 等整轮双端验证结束、mock 租约释放后只重编和 grep 一次：`SiduMapVerify|siduV3Test|skipDistApi|sidumap_verify_map_error|suppressMapReadyForVerification`，并做一次 clean smoke。
 - 大客户端首次截图抓到系统下载管理页 `com.browser2345_oem/...DownLoadPagerActivity` → 每一步先看 `mResumedActivity`；不是 `com.Qunar/com.mqunar.react.base.stack.container.QReactNativeActivity1` 就重新拉起 scheme。
 - worker 发现端口占用或当前 Metro 响应慢，就自行 `qrn run --port 8112/8113 --reset-cache` → 严重流程违规。立即中断 worker、只清理它新建的进程和 screen，告知用户；后续任务仍只能复用用户指定端口，禁止用新端口产生的 bundle 取证。
-- 为验证 mock 临时把 `USE_MOCK` 改成 `true` 后盲目恢复 `false` → 当前工作树原值可能是 `Platform.OS === 'ios'`；测试前记录原行，测后原样恢复并 `rg -n '^export const USE_MOCK'` 复核。
+- 为验证 mock 临时把 `USE_MOCK` 改成 `true` 后盲目恢复 `false` → 当前工作树原值可能是 `Platform.OS === 'ios'`；由主 agent 在租约开始时保存原始字节，双端结束后恢复原始字节并核对 SHA，不能写死 `false`。若仓库有 `tools/mock-session.mjs`，使用 `begin -> seal -> 每设备/每轮 status+verify -> 整轮结束 release -> check-clean`；worker 只执行 `status/verify`。
 - 当前 logcat 没有新的 `mapStyleApplied` 就判样式失败 → 该日志只在百度地图实例初始化时打印；引用保存的日志、`.sty` 文件和截图。
 - 症状：`uiautomator dump` 显示目标元素 `clickable="true"` 但 `input tap` 点到正文/回到列表 → 元素被裁在内容区上沿，clickable 不代表可命中；先核对 bounds 是否整体落在可视内容区（如 `detailCommentsEntry` top≥1562），向下回滚后重新 dump 再点。
 - iOS 模拟器热进程可用不代表冷启动可验证 → iOS 27 上 `BMKMapView` 可能因 Metal `Depth32Float`+`Stencil8` 校验失败 `SIGABRT`；冷启动前关闭百度地图 Metal 或改用真机，不要拿 device-only App 冒充 simulator 产物。[ad-hoc note]

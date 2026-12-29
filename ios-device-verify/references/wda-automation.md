@@ -162,7 +162,8 @@ After `start` reports `WDA_PREFLIGHT_OK`:
 
 - Keep the printed runner log path.
 - Keep the pinned xctestrun and executable hashes in the final evidence.
-- Create a WDA session before opening the target deeplink.
+- Launch the explicit target App, create a WDA session bound to its bundle ID, and only then open the target deeplink.
+- Do not confuse this with cold-start deeplink ordering inside `devicectl`: the WDA session operation itself can relaunch the target and restore its home page, so it must finish before the final `openURL`.
 - State the actual `WDA_URL` used for the test.
 
 If `start` exits non-zero, stop verification and report WDA as unavailable. Do not open the target page as a substitute test.
@@ -189,6 +190,18 @@ ios_wda.sh session
 ios_wda.sh app
 ios_wda.sh window
 ```
+
+### Route and evidence ordering
+
+Use this order for every physical-device UI case:
+
+1. Launch the selected target App by explicit bundle ID.
+2. Create the WDA session with the same `IOS_BUNDLE_ID`.
+3. Open the target page with `devicectl device process openURL`.
+4. Confirm the target bundle and a unique route anchor in WDA source/OCR.
+5. Collect the route screenshot and WDA source from that same session and foreground page.
+
+Creating a WDA session after `openURL` can relaunch the App and return the host to its home page. A home source collected afterward is navigation side-effect evidence, not evidence of the target page. If an invalid session forces `close -> session`, treat that as a reset: repeat `openURL`, re-confirm the route anchor, and discard route screenshots/source collected before the session recreation. Recover a cached session with an existing valid session ID; do not silently create a fresh one after opening the page.
 
 Close it when finished or after restarting the target app:
 

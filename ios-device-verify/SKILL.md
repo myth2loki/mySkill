@@ -14,10 +14,10 @@ This skill verifies physical iPhones only. WDA is the mandatory UI driver for ev
 - 本 skill 被加载且需要实际执行 iOS 真机验证时，主 agent 必须先完整读取并解释本 `SKILL.md`，再写自包含任务文件并用 `spawn_agent` 启动 `agent_type: "worker"`；不得把读取、总结或解释本 skill 指令的工作委派给 worker，也不得用 `worker_thread.py` 的 ephemeral thread 替代本 skill 指定的 `spawn_agent` worker。
 - 默认使用文件式低上下文启动：任务文件写到 `~/.codex/subagent-tasks/<basename>.json`，以 `task_name: "filetask_<唯一标识>"`、`agent_type: "worker"`、`fork_turns: "none"` 启动。worker 按全局 `AGENTS.md` 的 `filetask_` 规则读取任务，并写 `~/.codex/subagent-tasks/<basename>.result.json`；不得依赖 `spawn_agent` 的 `message` 传关键要求。
 - 只有文件发现协议不可用时才回退到 `spawn_agent + fork_turns: "all"`，回退任务书仍须自包含。不得把 `"all"` 作为默认方案，也不得把 `fork_turns: "none"` 用于没有固定文件发现规则的任务。
-- 任务文件必须自包含（目标设备、目标 App、入口、用例、断言、证据目录和验收口径），并写入本 skill 的硬门禁：Target App Gate、WDA preflight/ready 门禁、只复用现有 Metro 服务、禁止新开端口或替换 App、临时 hook 清理要求。
-- worker 负责执行 Target App Gate、WDA preflight、真实交互、截图、OCR、日志、崩溃取证和 session 清理。
+- 任务文件必须自包含（目标设备、目标 App、入口、用例、断言、证据目录和验收口径），并写入本 skill 的硬门禁：Target App Gate、WDA preflight/ready 门禁、只复用现有 Metro 服务、禁止新开端口或替换 App，以及主 agent 持有的 mock 租约 ID。worker 只能校验现场一致，不得自行恢复。
+- worker 负责执行 Target App Gate、WDA preflight、真实交互、截图、OCR、日志、崩溃取证和 session 清理；它不拥有 mock 清理权。
 - worker 是本次设备执行的最终层：不重新加载本 skill、不调用 subagent、不创建新 thread 或 visual reviewer。需要视觉判断时只保存原始截图和路径并交回主 agent，由主 agent 在需要时使用 visual reviewer。
-- worker 必须把设备与 bundle ID、WDA 状态、实际命令、退出码、关键日志、截图路径、断言结果和未验证项写入正式验证报告；结果 JSON 写入固定结果文件，其 `artifacts` 必须指向报告和截图。worker 不是唯一操作者，不得回退或覆盖他人改动；临时测试 hook 必须记录并在最终产物前清理。
+- worker 必须把设备与 bundle ID、WDA 状态、实际命令、退出码、关键日志、截图路径、断言结果和未验证项写入正式验证报告；结果 JSON 写入固定结果文件，其 `artifacts` 必须指向报告和截图。worker 不是唯一操作者，不得回退或覆盖他人改动；临时测试 hook 必须记录，但只能由主 agent 在整轮双端验证结束后释放。
 - 同一物理设备、WDA runner、端口和 session 只能有一个 worker 写入状态，禁止并发操作同一设备。不同物理设备只有在 session、端口和证据目录完全隔离时才可以并行。
 - 主 agent 必须打开结果文件，复核目标 App、WDA `ready` 状态、运行代码来源、真实交互证据和清理结果，区分“已通过/失败/未验证”后汇总，不得仅转述 worker 结论。复核或终止 worker 后必须删除任务文件和结果文件；目录为空时一并删除。
 - 只有用户明确要求不使用 worker，或任务仅是解释流程、不需要连接设备时，才由主 agent 直接处理。
@@ -79,7 +79,8 @@ Before opening the target page for verification:
 5. If `check` reports `WDA_PROVISIONING_PROFILE_EXPIRED` or `WDA_DEVICE_NOT_PROVISIONED`, `start` still owns the bounded repair: it attempts one isolated Automatic Signing renewal before install. Use `scripts/wda_preflight.sh renew` only when an explicit rebuild is required.
 6. Only when renewal returns `WDA_RENEWAL_NEEDS_USER_AUTHORIZATION` should the agent ask the user to sign in or satisfy 2FA/keychain authorization. Missing accounts and expired Apple ID sessions cannot be repaired by the skill.
 7. Proceed only after the script reports `WDA_PREFLIGHT_OK` and prints a reachable `WDA_URL`.
-8. If setup, signing, installation, runner startup, tunnel creation, or readiness fails, stop verification immediately and report the exact failing step and original error.
+8. Launch the selected target App, create a WDA session bound to its bundle ID, and only then open the target deeplink. Creating or recreating a WDA session after `openURL` can relaunch or reset the host to its home page.
+9. If setup, signing, installation, runner startup, tunnel creation, or readiness fails, stop verification immediately and report the exact failing step and original error.
 
 Never substitute a simulator, `idb`, physical-device XCUITest, `devicectl`-only screenshots, OCR-only checks, or a programmatic callback for a WDA-backed physical-device test. A deeplink may enter the page, but it does not bypass the WDA gate.
 
@@ -153,10 +154,26 @@ If WDA setup or a WDA request fails, make one bounded diagnosis, preserve the ev
 2. Classify the changed files with `git diff --name-only`. Separate JS/TS/resource changes from native or project-file changes.
 3. Complete the pinned WDA gate with `wda_preflight.sh`. If it cannot be completed, stop and report the environment failure.
 4. Replace manual navigation with the shortest deterministic entry: deep link, URL parameters, launch environment, or a temporary test hook.
-5. Drive the required interaction through WDA and assert the state that the action actually changes. Capture a screenshot plus the relevant native/RN event, log, or data value.
-6. Re-run the same case after removing temporary hooks and rebuilding the final artifact.
-7. Report passed, failed, and unverified cases separately. A skipped physical case is not a pass.
-8. State whether evidence came from a physical device, a native rebuild, or only an app restart. Include the WDA status and action evidence used for the assertion.
+5. Use the order `launch target App -> create WDA session -> open target page`. If the session is recreated, repeat the page-opening step and discard route evidence collected before recreation.
+6. Drive the required interaction through WDA and assert the state that the action actually changes. Capture a screenshot plus the relevant native/RN event, log, or data value.
+7. For source-level mock data, keep one feature-task lease across every in-scope iOS and Android worker and iteration. Mock stays resident; workers run `status`/`verify` only and never restore when one platform, one quick iteration, or their own task ends. After the last iteration/platform finishes or the user stops verification, the main agent releases once, runs `check-clean`, and then runs the final production smoke once per in-scope platform. RN-only cleanup reloads the latest bundle by restarting the App; rebuild and reinstall only when native or project files changed.
+8. Report passed, failed, and unverified cases separately. A skipped physical case is not a pass.
+9. State whether evidence came from a physical device, a native rebuild, or only an app restart. Include the WDA status and action evidence used for the assertion.
+
+When the validation repository provides `tools/mock-session.mjs`, the main agent owns `begin`, `seal`, `release`, and `check-clean`; every worker receives the lease ID and runs `status`/`verify` only.
+
+## 验收范围与取证预算
+
+- 验收只覆盖本次改动真正改变的状态和必须保持不变的行为。例如改动是“取消选中时不重复 zoom/center”，核心用例就只验证“选中 -> 取消选中”以及取消操作后的相机日志增量，不要把详情、列表、全屏弹层等相邻流程扩成完整回归矩阵。
+- 分“迭代快速验证”和“最终验收”两层。迭代期只采核心状态截图/WDA source、必要的 bundle marker 和交互结果，修一次验一次；完整无障碍、几何报告、崩溃对照和正式报告放到最后一个迭代后的最终验收，不每轮重跑。
+- 同一 URL 且同一 SHA 的 runtime bundle 只下载、计算和保存一次，后续用 SHA 与已有证据路径引用；只有 SHA 变化才新增 bundle 证据。
+- Target App Gate、WDA preflight/ready、Metro PID/cwd/status 等稳定事实，在设备、App、bundle、服务或输入状态没有变化时只确认一次并复用；不要在每个交互步骤前重新检查整套环境。
+- 按“最少决定性证据”取证：每个关键状态保留必要的一份截图、一份 WDA source/OCR；日志用时间窗或字节偏移提取操作前后的增量，不长时间裸存与断言无关的全量 syslog。不要为了等待状态反复拉整棵 UI 树或连续截图 OCR。
+- 每个等待/轮询阶段在任务中预设上限，例如最多 2-3 次或 60-90 秒。超过预算仍没有决定性进展，就停止并报告未验证，不靠无限等待掩盖测试入口或断言设计问题。
+- worker 任务只写本次目标行为、核心断言、必要证据、mock 租约校验要求和停止条件，不堆无关 UI 矩阵或非必要产物；同时仍须保留 Target App Gate、WDA gate、bundle provenance 和 WDA session 清理这些硬门禁。
+- 结果分类必须区分 `FAIL_PRODUCT`、`FAIL_ENV` 和 `INVALID_ASSERTION`。锚点选错、把 RN 嵌套 `Text` 的无障碍聚合误当独立节点缺失、渐变采样混入正文笔画或证据链不足属于 `INVALID_ASSERTION`，修断言后重验，不得记成产品失败。
+- 用户要求“停止验证”时立即 `interrupt_agent`，停止本次 worker 启动的 WDA、relay、syslog、screen 和 session/lock；不得杀掉此前已有的 Metro 或用户进程。保留已经产生的证据，不再追加截图或日志，并在结论中把未执行的核心断言明确标为“未验证”。
+- 停止时只拿到部分截图或中间状态，不等于验收通过。最终必须区分“已通过/失败/未验证”，并说明停止发生在哪个交互步骤。
 
 ## Preferred Tool
 
@@ -182,6 +199,24 @@ Use `--runtime-check-command` when changed RN code or a rebuilt binary must be
 proved as the code actually running on the device. Read
 [references/reliability-session.md](references/reliability-session.md) before
 changing session recovery, batch execution, or result classification.
+
+Use `scripts/ios_enter.sh` instead of composing `launch`, WDA session, syslog,
+and `openURL` by hand:
+
+```bash
+export IOS_DEVICE_UDID='<udid>'
+export IOS_BUNDLE_ID='<bundle-id>'
+
+scripts/ios_enter.sh enter '<url>' '<syslog-file>' '<expected-text>' 30 '<screenshot>'
+scripts/ios_enter.sh stop-syslog '<syslog-file>'
+```
+
+The helper verifies WDA is actually ready, closes a stale session, explicitly
+launches the target App, creates a new WDA session, confirms the foreground
+bundle, starts one unbuffered syslog (reused within the task), and only then
+opens the URL and runs the optional OCR wait. It prints `[SYSLOG] pid=... log=...
+offset=...`; later iterations read from that offset instead of launching a new
+syslog collector.
 
 The low-level scripts below remain the canonical adapters and may be called
 directly for focused diagnosis or repair.
@@ -234,6 +269,7 @@ WDA is the only supported physical-device UI driver in this skill. It is a separ
 ## Hard-Won Rules
 
 - Do not use `devicectl process launch --payload-url` to open a scheme. Use `process openURL`; the payload form can start the app on its home screen and look like a scheme failure.
+- Never create or recreate a WDA session after opening the target page and continue treating earlier route evidence as product evidence. Session creation can relaunch or reset the host to its home page. Use `launch target App -> create WDA session -> process openURL`; the screenshot and WDA source must be collected from the same session and the same foreground route. If a new session is unavoidable, reopen the target URL and discard screenshots/source collected before the reset unless the case itself is testing that reset.
 - `devicectl` can see a device while `xcodebuild` has no usable destination. Check verbose transport/DDI state before blaming the project.
 - `devicectl` has no tap command. Use WDA for taps, gestures, text input, element inspection, and UI assertions.
 - Do not use `idb`, simulator XCUITest, or physical-device XCUITest as a fallback. If WDA cannot run, verification is blocked.
@@ -255,7 +291,7 @@ WDA is the only supported physical-device UI driver in this skill. It is a separ
 - Preserve the state changed by the action under test. Do not assert a different counter, cache, or sibling UI branch.
 - Extract React Native `SyntheticEvent` fields synchronously; pooled events can become `null` if read later inside a state updater.
 - Distinguish a programmatic handler call from a real native gesture or SDK delegate callback.
-- Temporary environment hooks, debug panels, forced alerts, and injected data must be removed before the final build.
+- Temporary environment hooks, debug panels, forced alerts, and injected data must be removed before the final production check. Source-level mock files follow the batch lease: one backup/apply, worker-only integrity checks across devices, then one main-agent restore and hash check.
 - Two installed apps can share the visible name `去哪儿旅行`. Distinguish the beta build by `builtByDeveloper=true` plus a `dev` bundle-ID suffix, not by the home-screen label or a remembered build number, and always launch the beta build by explicit bundle ID.
 
 ## Continuous Learning
@@ -303,12 +339,13 @@ Read only the references needed for the current test:
 
 Before reporting completion:
 
-1. Search the changed repositories for temporary test hooks and verification-only flags.
-2. Remove those hooks, rebuild the final artifact, reinstall it, and repeat the critical smoke path.
-3. Run the project’s available contract, type, bundle, and diff checks; report known baseline noise separately.
-4. Keep screenshots and logs that identify the tested path and expected result.
-5. Confirm that `wda_preflight.sh` passed, the pinned runner hash matched, and the tested interaction came from a ready WDA session.
-6. State any unverified real gesture, hardware path, or Android counterpart explicitly. If WDA could not be installed or started, report the run as blocked by the WDA environment rather than as a product failure.
-7. For multi-step runs, preserve `session.json` and `result.json`, then run
+1. Complete every in-scope iOS and Android pass and iteration under the same mock lease; workers must not restore it between devices or quick iterations.
+2. Release the lease once from the main agent, run `check-clean`, verify original file hashes, and search the changed repositories for temporary test hooks and verification-only flags.
+3. Run the final production smoke once per in-scope platform. Use a restart and fresh bundle for RN-only cleanup; rebuild and reinstall only when native or project files changed.
+4. Run the project’s available contract, type, bundle, and diff checks; report known baseline noise separately.
+5. Keep screenshots and logs that identify the tested path and expected result.
+6. Confirm that `wda_preflight.sh` passed, the pinned runner hash matched, and the tested interaction came from a ready WDA session.
+7. State any unverified real gesture, hardware path, or Android counterpart explicitly. If WDA could not be installed or started, report the run as blocked by the WDA environment rather than as a product failure.
+8. For multi-step runs, preserve `session.json` and `result.json`, then run
    `ios_session.py cleanup` so WDA, relay processes, session caches, and device
    locks are released.

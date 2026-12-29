@@ -637,3 +637,21 @@ Current policy: this skill verifies physical iPhones only, and WDA is mandatory 
 - Evidence: Physical iPhone XS Max beta app: qunariphone returned home; qunarphone without flags requested stale 100.80.140.209:8111; qunarphone with flags loaded DebugPage and the unique CARD_LAYOUT_VERIFY_449392 state from 192.168.1.212:8111
 - Scope: project
 - Tags: qrn,deeplink,wda,debug-host,beta
+
+## 2026-12-29 19:05:04 CST | wda | Creating a WDA session after openURL can reset the host route
+
+- Symptom: A target page opened through devicectl openURL was followed by creation of a new WDA session, after which the host returned to its home page and the collected home source no longer represented the tested product page.
+- Cause: WDA session creation can relaunch or restore the target App. The final route was produced before that lifecycle reset, so screenshot or source collection happened in a different foreground page state.
+- Fix: Use launch target App -> create WDA session -> devicectl process openURL. Confirm the foreground bundle and a unique target-page anchor, then collect screenshot and WDA source from the same session and page. If a session must be recreated, repeat openURL and discard route evidence collected before the reset.
+- Evidence: User reproduced the issue during production-state iOS verification on 2026-12-29: opening the page first produced the target page, but a newly created WDA session brought the host back to home, invalidating the earlier home source as product evidence. The corrected sequence is launch App -> create WDA session -> open page.
+- Scope: general
+- Tags: wda,session,openurl,foreground,evidence,navigation
+
+## 2026-12-29 19:14:22 CST | rn | Reuse one source mock lease across iOS and Android passes
+
+- Symptom: Each physical-device pass rewrote and restored the same temporary mock source, so Android repeated the iOS cleanup loop.
+- Cause: Temporary hooks were owned by the single-device worker instead of the multi-platform validation batch.
+- Fix: Create one main-agent mock lease before the first device, let workers run integrity checks only, and release once after every in-scope platform. Prefer URL/initProps injection when available.
+- Evidence: User workflow correction from iOS aroundcity-intro-toggle-20261229 and mock-session regression tests covering reuse, exact restore, idempotent release, and drift refusal.
+- Scope: general
+- Tags: mock,lease,ios,android,workflow
