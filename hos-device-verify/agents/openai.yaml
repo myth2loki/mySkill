@@ -1,0 +1,6 @@
+interface:
+  display_name: "鸿蒙真机验证（QRN + 原生）"
+  short_description: "用 hdc、uitest 和 hilog 闭环验证鸿蒙 QRN 页面与原生改动"
+  default_prompt: "使用 $hos-device-verify 在鸿蒙真机上验证这次改动。"
+policy:
+  allow_implicit_invocation: true

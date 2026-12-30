@@ -1,6 +1,6 @@
 ---
 name: ios-device-verify
-description: Verify iOS and React Native behavior on a physical iPhone with WDA as the mandatory UI driver. Invoke whenever the user requests “iOS真机”, “iOS真机验收”, or “iOS真机测试”. Defaults to the installed 去哪儿旅行 app and fails rather than installing or substituting another app unless the user explicitly names one. Use for builds, deeplinks, WDA setup and automation, screenshots, OCR, logs, crashes, and native callbacks.
+description: Verify iOS native (Objective-C/Swift/Info.plist/project) and React Native/QRN page changes on a physical iPhone with WDA as the mandatory UI driver. Invoke whenever the user requests “iOS真机”, “iOS真机验收”, or “iOS真机测试”. Defaults to the installed 去哪儿旅行 app and fails rather than installing or substituting another app unless the user explicitly names one. Use for builds, deeplinks, WDA setup and automation, screenshots, OCR, logs, crashes, and native callbacks.
 ---
 
 # iOS Device Verify

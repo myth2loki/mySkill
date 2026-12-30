@@ -1,6 +1,6 @@
 ---
 name: android-device-verify
-description: 在 Android 物理真机上闭环验证 siduMap/周边游（RN + Android/iOS 原生）改动的完整流程，默认且仅允许绑定 com.Qunar；只有用户在当前任务明确指定其他包名时才例外。包含 QRN bundle 来源证明、mock 页面验证、双端 mock 现场租约、百度 mapStyleApplied、v3 契约检查、事件根字段兼容与 fit/zoom 夹紧诊断。用户提出“安卓真机”、“安卓真机验收”或“安卓真机测试”时必须唤起本 skill；其他触发词包括“在安卓上测试改动”、siduMap 真机验证、周边游 aroundCity 验证、gl_home_rn 装包验证、com.Qunar、确保用mock数据、mapStyleApplied、bundleFrom=online。
+description: 在 Android 物理真机上闭环验证 QRN（React Native）页面与 Android 原生（Java/Kotlin/资源/Gradle）改动的完整流程，默认且仅允许绑定 com.Qunar；只有用户在当前任务明确指定其他包名时才例外。不限业务域，周边游（siduMap QRN 项目）只是其中一个业务实例。包含 QRN bundle 来源证明、mock 页面验证、双端 mock 现场租约、原生日志与布局断言、事件根字段兼容，以及地图类专项（百度 mapStyleApplied、v3 契约检查、fit/zoom 夹紧诊断）。用户提出“安卓真机”、“安卓真机验收”或“安卓真机测试”时必须唤起本 skill；其他触发词包括“在安卓上测试改动”、Android 原生验证、QRN 页面验证、com.Qunar、确保用mock数据、bundleFrom=online。
 ---
 
 # Android 真机验证闭环
@@ -58,7 +58,7 @@ description: 在 Android 物理真机上闭环验证 siduMap/周边游（RN + An
 
 ## When to use
 
-- 用户要求"在安卓上测试改动"或 siduMap/周边游相关 RN+原生混合改动完成后需要真机回归。
+- 用户要求"在安卓上测试改动"或 QRN 页面 / Android 原生改动完成后需要真机回归；不限业务域，周边游（siduMap QRN 项目）只是其中一个业务实例。
 - 专项是北京周边游/AroundCityQA 的 NBY 埋点触发时机与 payload 时，用 `skills/aroundcity-tracking-android-verify/SKILL.md`（本 skill 只负责通用装包、bundle 来源与页面/原生验证）。
 - 不适用：纯 JS 逻辑单测、纯文档改动。
 
@@ -68,7 +68,7 @@ description: 在 Android 物理真机上闭环验证 siduMap/周边游（RN + An
 - 查已装包必须大小写不敏感，并显式确认目标包存在：`adb shell pm list packages | rg -i 'qunar'`，再用 `adb shell dumpsys package <pkg>` 复核。不要用 `rg "qunar"` 这类大小写敏感过滤（会漏掉 `com.Qunar`），也不要凭一次过滤结果下「只装了 X」的结论。
 - 设备常见为 Honor TFY-AN00 / OPPO `PEDM00`（`84d6920d`）；以 `adb devices` 实际序列号和 `dumpsys package` / `mResumedActivity` 验证的包名为准。Metro 服务 `qrn run` 端口 8111。
 - Android 原生仓：`~/Documents/dev/projects/llamaProjects/m_adr_spiderman_atom_longtrip_bak的副本/m_adr_spiderman_atom_longtrip`（注意：源码在嵌套模块子目录 `m_adr_spiderman_atom_longtrip/` 内，外层直接跑 `nl src/...` 会全部 not found；先 `rg --files | rg 'customMap2/SiduMap.*\.kt'` 定位）。
-- RN 业务：`~/Documents/dev/rnProjects/gonglue/gl_home_rn`（siduMap 工作区内的 symlink）。
+- QRN 工程用**唯一 id（`hybridId`）**标识，例如 `gl_home_rn`、`mavericks_rn`；它不是仓库名，也不等于源码路径。`gl_home_rn` 的源码仓在 `~/Documents/dev/rnProjects/gonglue/gl_home_rn`（siduMap 工作区内的 symlink）。承接任务时先确认 `hybridId` → 源码仓的对应关系，不同 QRN 页面可能在不同仓库。
 
 ## Procedure
 
@@ -79,7 +79,7 @@ description: 在 Android 物理真机上闭环验证 siduMap/周边游（RN + An
    - `bundleFrom=online` 只是统计分类，**不能**当作远程 bundle 证据；本地 Metro 包也可能出现该值。`bBundle_request_time` 含 8111 只作辅助信号。
    - 找不到 `qploaduse` 时不要用 `-b main`/`-b system` 或 `-t 5000`；改用 `adb logcat -d -b all -v brief`。marker 用源码唯一串（如 `AroundCity`）或模板片段，不用运行时拼接后的完整文案。
    - 本机下载 `qploaduse.qpUrl` 超时但设备端可访问时，不要判 bundle 来源失败：`adb shell curl -fsS '<url>' -o /data/local/tmp/bundle.js`，再 `adb shell sha256sum /data/local/tmp/bundle.js` 与 `adb shell grep -c '<marker>' /data/local/tmp/bundle.js`。
-3. 进周边游页 deeplink：默认只允许 `com.Qunar`，启动命令必须硬绑定包名：`adb shell 'am start -a android.intent.action.VIEW -d "qunaraphone://react/open?hybridId=gl_home_rn&pageName=QDestination&host=<LAN_IP>&port=8111&qrcodeType=qrn-debug" -p com.Qunar com.Qunar'`。启动后立即用 `dumpsys activity activities` 确认 `topResumedActivity` / `mResumedActivity` 的包名是 `com.Qunar`，不要拿系统下载管理页或其他宿主当页面证据。只有用户在当前任务明确指定其他包名时，才可替换上述两处 `com.Qunar`。
+3. 用 deeplink 进目标 QRN 页（示例：周边游 `gl_home_rn` 的 `QDestination`）：默认只允许 `com.Qunar`，启动命令必须硬绑定包名：`adb shell 'am start -a android.intent.action.VIEW -d "qunaraphone://react/open?hybridId=gl_home_rn&pageName=QDestination&host=<LAN_IP>&port=8111&qrcodeType=qrn-debug" -p com.Qunar com.Qunar'`。启动后立即用 `dumpsys activity activities` 确认 `topResumedActivity` / `mResumedActivity` 的包名是 `com.Qunar`，不要拿系统下载管理页或其他宿主当页面证据。只有用户在当前任务明确指定其他包名时，才可替换上述两处 `com.Qunar`。以下步骤 4-8 以周边游 siduMap 地图页为专项示例；其他 QRN 页面或 Android 原生改动沿用同一证据链（入口 → 真实交互 → logcat 断言 → 截图 → 收尾），把断言换成目标改动真正改变的状态。
 4. 交互驱动：`input swipe` 拖图、`input tap 996 1122` 复位、`input tap 996 1272` 定位。
 5. logcat 断言事件链（过滤词 `SiduMapModule|SiduMapEvent|SiduMapView: onMapStatusChangeFinish|fitToMarkers`）：
    - `getCapabilities` 门禁日志 `apiVersion=3 locationAuthorized=...`
@@ -89,7 +89,7 @@ description: 在 Android 物理真机上闭环验证 siduMap/周边游（RN + An
    - 验证 `initRegion`/`zoomLevel` 时，预期顺序是默认 `zoom=12.0` -> 配置的 `zoom=9.0 center=...` -> 约 2.5-3 秒后 `zoom=5.6873846` + `cameraChange reason=fit`；`zoomLevel` 只保证初始相机，之后会被自动 `fitToMarkers` 覆盖。
 6. 截图：`adb exec-out screencap -p > /tmp/xxx.png`，确认选中态/取消态气泡数量、无残影、比例尺正常。
 7. 若验证百度地图样式：记录 `MAPV2_MAP_STYLE_ID`（默认 `13c3ed789f95370490f0d774c0b91075`），成功必须看到 `D/SiduMapView: mapStyleApplied styleId=... hasUpdate=false path=/data/user/0/<package>/files/sc_sty_....sty`，并确认设备上的 `.sty` 文件与目标底图截图。`mapStyleApplied` 只在实例初始化打印，当前 logcat 无新行时引用已保存日志，不能判失败。
-8. 收尾检查：`node tools/check-sidumap-contract.mjs` 期望 `SiduMap contract check passed (11 commands, apiVersion 3).`；RN `tsc --noEmit` 只看新增错误（gl_home_rn 基线有 5 个既有 TS8010 于 src/Page/GreatCenter/index.js）；两仓 `git diff --check` 干净。
+8. 收尾检查：项目若提供 `tools/check-sidumap-contract.mjs` 这类契约脚本就跑它（周边游期望 `SiduMap contract check passed (11 commands, apiVersion 3).`）；RN `tsc --noEmit` 只看新增错误（`gl_home_rn` 基线有 5 个既有 TS8010 于 src/Page/GreatCenter/index.js）；相关仓 `git diff --check` 干净。
 9. iOS 范围以用户当前任务和适用项目规则为准，不能从本 skill 自动推断“iOS 不用测”：
    - 当前任务明确限定只验 Android，或明确延后 iOS 时，只执行 Android，并把 iOS 记为“已延期”或“未验证”。
    - 改动涉及共享 RN 布局、交互、数据流、生命周期或原生桥接，且当前任务没有明确延期时，完成 Android 阶段后仍需按适用的 iOS 验收规则补做验收。
@@ -97,7 +97,7 @@ description: 在 Android 物理真机上闭环验证 siduMap/周边游（RN + An
 
 ## Efficiency plan
 
-- 复用本机既有产物：`~/Documents/dev/aiProjects/siduMap/android-verify/` 历史截图可作 before/after 对照。
+- 复用本机既有产物（周边游专项示例）：`~/Documents/dev/aiProjects/siduMap/android-verify/` 历史截图可作 before/after 对照。
 - 一次装包后所有验证点做完再收尾，避免重复 assemble。
 - 临时 mock 按“功能任务租约”管理：同一功能任务的 Android / iOS、多轮迭代和多个 worker 只登记、备份和恢复一次；worker 不得在单端结束、单轮快速验证结束或自己退出时清理。
 - 迭代期保持 mock 常驻。每台设备或每轮迭代开始前执行一次 `mock-session status/verify`，核对文件 SHA、原始备份和必要 marker；一致就继续，不重新写入、备份或恢复。
@@ -118,6 +118,7 @@ description: 在 Android 物理真机上闭环验证 siduMap/周边游（RN + An
 
 ## Pitfalls and fixes
 
+- 下列条目多来自周边游（siduMap 地图页）与 QRN 排查，通用原则对任意 QRN / Android 原生改动同样适用；专项断言只在该业务触及时使用。
 - 用 `adb shell pm list packages | rg "qunar"`（大小写敏感）过滤 → 漏掉大客户端 `com.Qunar`，误判「设备只装了 `com.qunar.moudle`」，并把错误包名写进 subagent 任务书。必须 `rg -i` 并单独确认目标包存在。
 - deeplink 冷启动被 `jumpError: openDefaultNativeErrorPage ... NoDataTipActivity` 拦截，表面像崩溃 → RN Activity 仍在栈里，`adb shell input keyevent 4` 返回即回地图页，不要直接判定页面失败。
 - 页面停在「拼命加载中…」不等于 bundle 加载失败 → `Destination` 只有 `travelhy_api_dist_v2` 返回 `data` 后才结束 loading，网关约 80s 超时才走直连兜底；把路由、bundle 来源、业务渲染分开证明。
@@ -139,6 +140,7 @@ description: 在 Android 物理真机上闭环验证 siduMap/周边游（RN + An
 
 ## Verification checklist
 
+- 标为地图/周边游专项的条目（`check-sidumap-contract.mjs`、`cameraChange reason=fit`、`SiduMap` 契约、`mapStyleApplied`）只在对应业务触及时适用；通用条目对所有 QRN / Android 原生改动都适用。
 - 记录精确包名与来源；未获用户明确指定时必须为 `com.Qunar`。出现其他包名即判流程失败，不能用“测试宿主”“大客户端无法加载”等理由解释。
 - 逐条审计 worker 执行过的启动命令，必须存在显式 `-p com.Qunar` 和包名参数；缺一即判流程失败。前台 Activity 的包名也必须独立复核为 `com.Qunar`。
 - 记录 VPN IP 与 `en0` IP 的真机侧逐项连通性、最终 `EXPECTED_IP:PORT`、`/status`、`com.Qunar` 私有 QRN 配置实际读取结果、scheme 的 host/port，以及启动后 `qploaduse.ext.qpUrl` 归一化后的 host/port；只有 VPN 优先且实际选中地址的匹配结论明确为 `PASS` 才能开始截图。私有配置不可读时必须写明 `RUN_AS_DENIED`，并用 `qploaduse` 完成运行态验证。

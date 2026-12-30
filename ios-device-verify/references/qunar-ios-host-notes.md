@@ -6,6 +6,11 @@ The default iOS verification target is the installed official **去哪儿旅行*
 
 The facts below are observed project details, not a default app-selection policy. Re-check bundle IDs, ports, paths, and branch state before use.
 
+## Hybrid IDs
+
+- A QRN project is identified by a unique hybrid ID (`hybridId`), such as `gl_home_rn`, `mavericks_rn`, or `f_q_design_demo_rn`. The hybrid ID is not a repository name and not a source path; confirm the source repository for each task.
+- A QRN deep link takes the hybrid ID in `hybridId=<id>`, not the repository path.
+
 ## Known Hosts
 
 Explicit test-host facts observed on 2026-11-14:
@@ -16,7 +21,7 @@ Explicit test-host facts observed on 2026-11-14:
 - Test bundle ID: `com.wgyw.wqqgy.gywg.TestAnrgy`
 - iOS scheme: `qunariphone`
 - Android schemes commonly differ: `qunaraphone`, `qunarphone`
-- gl_home_rn hybrid ID: `gl_home_rn`
+- gl_home_rn hybrid ID (QRN project unique id, not the repository name): `gl_home_rn`
 - gl_home_rn target page: `QDestination`
 - q-design-example hybrid ID: `f_q_design_demo_rn`
 - q-design-example generic render page: `ExampleRender`
