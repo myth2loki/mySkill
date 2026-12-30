@@ -1,0 +1,4 @@
+interface:
+  display_name: "PRD Generator"
+  short_description: "先追问确认需求，再按既定版式产出可验收的中文 PRD"
+  default_prompt: "用 $prd-generator 写一份 PRD：先用 grill-me 式追问确认关键决策，再按规范版式输出可逐条验收的需求文档。"
