@@ -184,6 +184,20 @@ class ContextLedgerImageTests(unittest.TestCase):
             )
             self.assertIn("images --snapshot", context)
 
+            resume_hook = self.run_cli(
+                "hook-session-start",
+                "--home",
+                str(home),
+                input_text=json.dumps(
+                    {
+                        "source": "resume",
+                        "session_id": "s1",
+                        "cwd": str(cwd),
+                    }
+                ),
+            )
+            self.assertEqual(resume_hook.stdout.strip(), "")
+
     def test_extract_images_backfills_legacy_snapshot(self) -> None:
         with tempfile.TemporaryDirectory(prefix="context-ledger-test-") as temp_dir:
             root = Path(temp_dir)

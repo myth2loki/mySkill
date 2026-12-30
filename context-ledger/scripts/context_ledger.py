@@ -2262,7 +2262,9 @@ def hook_session_start(args: argparse.Namespace) -> int:
             )
     except Exception as exc:
         log_hook_message(f"SessionStart orphan cleanup failed: {exc}", ledger_home)
-    if source not in {"compact", "resume"}:
+    # Resume reopens the same thread and already carries any earlier compact
+    # injection in its transcript. Re-injecting it grows context on every resume.
+    if source != "compact":
         return 0
     session_id = str(event.get("session_id") or "")
     snapshot = find_snapshot(

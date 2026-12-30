@@ -87,7 +87,11 @@ python3 scripts/context_ledger.py prune --session <session_id> --keep 2
 - `PreCompact`：归档到 `<cwd>/.codex/context-ledger/<session_id>/` 并建索引
 - `Stop`：读取当前 turn 的 `task_complete.time_to_first_token_ms`；超过 8 秒时通过本机 app-server 的 `thread/compact/start` 触发压缩
 - `SessionStart` 匹配 `startup|clear|resume|compact`：执行孤儿账本清理
-- `SessionStart(source=compact|resume)`：另外注入快照摘要和检索命令
+- `SessionStart(source=compact)`：另外注入一次快照摘要和检索命令
+
+`SessionStart(source=resume)` 只执行孤儿账本清理，不再次注入快照摘要。Resume
+恢复的是同一个 thread，先前的压缩注入仍在 transcript 中；重复注入会让上下文随每次
+resume 线性增长。
 
 Hook 首次运行前需要在 Codex 的 `/hooks` 页面审查并信任。Hook 失败时不要阻断原始任务；优先继续工作，并明确记录账本尚未生成。
 
