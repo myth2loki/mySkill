@@ -1,6 +1,6 @@
 ---
 name: hos-device-verify
-description: "在鸿蒙真机上闭环验证 QRN 页面（Metro/HBC/QP bundle、页面交互与埋点）和鸿蒙原生（.ets / HAR / HSP / HAP）两类改动，默认且仅允许绑定 com.qunar.hos；只有用户在当前任务明确指定其他包名时才例外。包含 hdc 设备与装包、scheme 直达、uitest 交互/布局/截图、hilog 断言、bundle 来源证明、原生-only 模式、mock 租约与临时验证清理。用户提出“鸿蒙真机”“鸿蒙真机验收”“在鸿蒙上测试改动”、HarmonyOS 真机、com.qunar.hos、hdc、uitest、hilog 时必须唤起本 skill。"
+description: "在鸿蒙真机上闭环验证 QRN 页面（Metro/HBC/QP bundle、页面交互与埋点）和鸿蒙原生（.ets / HAR / HSP / HAP）两类改动，默认且仅允许绑定 com.qunar.hos；只有用户在当前任务明确指定其他包名时才例外。包含 hdc 设备与装包、scheme 直达、uitest 交互/布局/截图、hilog 断言、bundle 来源证明、原生-only 模式、折叠屏外屏/展开态切换与 windowSizeChange 重排取证、mock 租约与临时验证清理。用户提出“鸿蒙真机”“鸿蒙真机验收”“在鸿蒙上测试改动”、HarmonyOS 真机、折叠屏、外屏、展开态、com.qunar.hos、hdc、uitest、hilog 时必须唤起本 skill。"
 ---
 
 # 鸿蒙真机验证闭环（QRN + 原生）
@@ -60,6 +60,7 @@ description: "在鸿蒙真机上闭环验证 QRN 页面（Metro/HBC/QP bundle、
 
 - 用户要求在鸿蒙真机上验证 QRN 页面改动或鸿蒙原生改动；不限业务域，周边游（siduMap QRN 项目）只是其中一个业务实例。
 - 需要验证 Harmony 宿主装包、QRN Metro bundle、QP/HBC、页面交互、截图、布局或日志。
+- 需要验证鸿蒙折叠屏外屏 ↔ 展开切换、`windowSizeChange` 重排、WaterFlow 列数变化或展开后快速滑动闪动。
 - 只改了 `.ets` / 原生资源 / `module.json5` / HAR/HSP / C++，用户要求“验证原生”“鸿蒙原生”“只看原生”时，走下面的**原生-only 模式**，不要套 QRN 流程。
 - 不适用于纯 JS 单测、纯静态检查。
 
@@ -121,12 +122,38 @@ description: "在鸿蒙真机上闭环验证 QRN 页面（Metro/HBC/QP bundle、
 
 - HDC 默认路径：`/Applications/DevEco-Studio.app/Contents/sdk/default/openharmony/toolchains/hdc`。若 `hdc` 已在 `PATH`，直接使用。
 - 本机当前验证快照（每次执行都要重新确认，不把快照写死）：设备 `ALN-AL00`、`OpenHarmony-7.0.0.130`，序列号 `LNG0223823000685`，宿主 `com.qunar.hos` `2.4.42`、`"debug": true`、`EntryAbility`，屏幕约 `1260x2720`（以 `hidumper -s RenderService -a screen` 实测为准）。
+- 本机可折叠真机快照（每次执行都要重新确认）：设备 `GRL-AL10`、`OpenHarmony-7.0.0.111`，序列号 `2SR0224906004629`，宿主 `com.qunar.hos`；外屏逻辑尺寸约 `1008x2232`，展开约 `2048x2232`；`hidumper -s RenderService -a screen` 仍返回物理面板 `2232x3184`，不能用它判断当前形态。
 - Harmony 宿主仓：`/Users/qitmac001356/Documents/dev/hmProjects/qunar_hos_app`。
 - QRN Harmony 宿主仓：`/Users/qitmac001356/Documents/dev/hmProjects/m_hos_qrn_hos`。
 - QRN 调试配置仓：`/Users/qitmac001356/Documents/dev/hmProjects/m_hos_debug_setting`。
 - QRN 工程用**唯一 id（`hybridId`）**标识，例如 `gl_home_rn`、`mavericks_rn`；它不是仓库名，也不等于源码路径（`gl_home_rn` 的源码仓在 `/Users/qitmac001356/Documents/dev/rnProjects/gonglue/gl_home_rn`）。承接任务时先确认 `hybridId` → 源码仓的对应关系，不要默认所有 QRN 页面都在同一个仓库。
 - content 模块源码在 `/Users/qitmac001356/Documents/dev/hmProjects/m_hos_content/content`（HAR，`@qunar/content`），由 `qunar_hos_app` 通过 `srcPath: "../m_hos_content/content"` 编进 `com.qunar.hos`；验证它必须走宿主，见「原生-only 模式」。
 - **代码位置已迁移**：`QRNInstanceManager` 的实现现在在 `@qunar/qrn_lib`（`m_hos_qrn_hos/qrn_hos/Index.ets` 只是转发导出），本地 `oh_modules/.ohpm/@qunar+qrn_lib@*/oh_modules/@qunar/qrn_lib/src/main/ets/rn/` 下只有 `QRNInstanceManager.d.ets` 声明；旧路径 `m_hos_qrn_hos/qrn_hos/src/main/ets/rn/QRNInstanceManager.ets` 已不存在，不要按旧路径找源码。
+
+## 折叠屏真机验证（外屏 ↔ 展开）
+
+### 切换形态与确认尺寸
+
+- 本机可折叠设备实测：折叠到外屏执行 `hdc -t <serial> shell hidumper -s DisplayManagerService -a '-p'`，展开执行 `hdc -t <serial> shell hidumper -s DisplayManagerService -a '-y'`。两者是**动作命令**，不是只读查询；不同系统版本的参数语义可能变化，先确认当前设备效果。
+- **禁止把 `-a '-p'` 放进轮询循环**：每执行一次就再折叠一次，会把刚展开的设备折回去，导致后续截图和布局全部落在错误形态。切换动作只执行一次，随后用只读方式确认：
+  - `hdc -t <serial> shell uitest dumpLayout -p /data/local/tmp/layout.json`，解析根节点或目标页面 `bounds` 的宽度（`GRL-AL10` 外屏约 `1008`，展开约 `2048`）；
+  - 或看应用侧 `windowSizeChange` 日志（实测会依次打印 `2048, 2232` / `1008, 2232`）。
+- **不要用 `hidumper -s RenderService -a screen` 判断折叠形态**：它返回的是物理面板分辨率（本机恒为 `2232x3184`），真实用户形态切换只反映在窗口逻辑尺寸上。曾因把 RenderService 的恒定分辨率当门禁，导致真机切外屏一直无法通过。
+- 折叠切换期间 `windowSizeChange` 可能连续触发多次，并出现中间尺寸；等待连续两次 `dumpLayout` 根宽度一致（或日志收敛）再断言，不要在第一次事件就截图。
+- 手势坐标必须按当前形态重新取：外屏 x 在 `0..1008`，展开 x 在 `0..2048`，不要复用切换前的坐标。
+
+### 瀑布流 / 列表展开重排排查
+
+适用现象：外屏启动 → 不重启直接展开 → 列数变化（如 2→3 列）→ 快速上滑时卡片闪烁、上下跳动。
+
+- 先检查 `windowSizeChange` 回调是否同时做了多件事：重算列数（`columnsTemplate` / 列数状态）、`scrollEdge(Edge.Top)` / `scrollToIndex` 等重置滚动、刷新或重建数据源。`CWaterFlowView` 的 `windowSizeChangeCb` 会把 `frNumber` 从 2 列切到 3 列并调用 `scroller.scrollEdge(Edge.Top)`；展开后页面会回到顶部，这类重置会放大“上下移动一小段”的观感。验收时必须把“滚动位置重置”和“卡片闪烁”分开取证。
+- 展开后单卡不一定变窄：本机实测外屏 `1008` 宽 2 列时 `FlowItem` 宽约 `465px`，展开 `2048` 宽 3 列时约 `649px`。单卡变宽后按图片比例算出的高度也变化，整表需要重新测量；不能只断言列数，还要断言 `FlowItem` 的宽度、高度和 y 边界。
+- 外层 `Scroll` + 内层 `WaterFlow`（含 `nestedScroll` 滚动交接）场景，快速上滑时同时记录 `onScroll` / `onReachEnd` / 分页增量日志；若 `onDataAdd`、卡片复用池或整表替换与惯性滑动重叠，列为可疑点逐一排除。
+- 断言口径：
+  - 展开后 `WaterFlow` 与 `FlowItem` 的 x 边界按 2 列→3 列变化（本机外屏示例 `x=28/516`，展开示例 `x=28/700/1371`），无缺列、无空项；
+  - 静止时两张连续 `dumpLayout` 的 `FlowItem` bounds 相同；
+  - 快速上滑使用 `uitest uiInput dircFling 2 <velocity>`（direction `2` 为上滑）或 `uitest uiInput fling <from_x> <from_y> <to_x> <to_y> <velocity>`，先用 `uitest uiInput -h` 确认当前参数；断言 `FlowItem` 的 y 不应反向回跳、不应整行闪空；
+  - 单张 `screenCap` 约 1-2 秒，抓不到亚秒级闪烁；只用首尾截图不能证明“没有闪”，没有连续帧或录屏证据时把闪烁项标为“未验证”。
 
 ## Procedure
 
@@ -292,5 +319,6 @@ description: "在鸿蒙真机上闭环验证 QRN 页面（Metro/HBC/QP bundle、
 - 关键交互通过真实 `uitest uiInput` 执行，操作后的布局/状态断言命中。
 - 截图非黑、尺寸正确，目标文案/节点可见且无遮挡。
 - `hilog` 无新增 `FATAL`、`RNOHError`、`JSApplicationError`。
+- 折叠屏用例：已记录当前逻辑尺寸与列数；没有用 `RenderService screen` 的物理分辨率或 `-a '-p'` 轮询判断形态；涉及外屏启动→不重启展开的列表重排时，2→3 列与 `FlowItem` bounds 有布局证据，滚动位置重置/闪烁分开验收。
 - mock 租约已按基线字节还原并复核 SHA；临时探针、mock、设备临时文件、调试配置均已清理或恢复；源码、bundle、`hilog` 中临时标记均为 0；`git diff --check` 通过。
 - 结论明确区分“真机已通过”“仅 Metro dev bundle 验证”“仅静态推断”和“release HBC 未验证”。
