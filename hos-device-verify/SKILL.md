@@ -244,6 +244,22 @@ description: "在鸿蒙真机上闭环验证 QRN 页面（Metro/HBC/QP bundle、
   ```
   `HDC_BIN` 可覆盖 hdc 路径；marker 用源码唯一串或模板片段，不用运行时拼接后的完整文案。
 
+- `scripts/hos_verify.py`：真机验证加速器（默认优先用它驱动每步操作与断言）。**断言主通道**＝常驻 `hilog` 流（host 侧 tail 文件，命中即返回）+ `uitest dumpLayout` 布局树文本断言；**兜底通道**＝截图 + tesseract OCR（全局串行锁，等价的旧流程）。布局阶段（默认 5s）未命中会自动切到截图 OCR，不丢旧方式。
+  ```bash
+  HV=scripts/hos_verify.py; E=<证据目录>; S=<serial>
+  $HV -s $S -e $E log start                       # 常开日志流 -> $E/hilog.stream
+  $HV -s $S -e $E wait '目标文案' --timeout 20     # 布局树先断言，超时自动切截图+OCR
+  $HV -s $S -e $E log mark before-tap             # 操作前打游标
+  $HV -s $S -e $E tap '目标文案'                   # dumpLayout 找节点 + uitest uiInput click
+  $HV -s $S -e $E log wait '唯一 marker' --mark before-tap --timeout 10
+  $HV -s $S -e $E shot final                      # 最终视觉证据 -> $E/screenshots/final.png
+  $HV -s $S -e $E log stop; $HV -s $S -e $E clean # 收尾：停流、清设备临时文件
+  ```
+  - 退出码：`wait` 命中 0 / 超时未命中 2；`log wait`、`log grep` 命中 0 / 未命中 1。
+  - 输出会标明命中通道 `channel=layout` 或 `channel=ocr`；证据落在 `$E/{hilog.stream,commands.log,layouts/,screenshots/,ocr/}`。
+  - `wait --ocr-only` 可强制走旧的截图 OCR 通道；`--no-ocr` 只走布局通道；`--filtered` 只取当前包窗口（默认 `com.qunar.hos`）。
+  - 每次 `hdc` 调用都会记入 `$E/commands.log`（含耗时）；`wait` 的 elapsed 可直接用于验收速度对比。
+
 ## Pitfalls and fixes
 
 - 本机并发执行多条 `hdc` 命令时可能瞬时打印 `Connect server failed`；串行执行后重试，不要立刻判定设备断开。
